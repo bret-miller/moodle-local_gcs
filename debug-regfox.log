@@ -1,0 +1,79 @@
+-----------------------------------
+Order:
+local_gcs\order Object
+(
+    [id] => 2969
+    [studentid] => 555
+    [orderdate] => 1789415438
+    [paymentmethod] => GOOGLE_PAY
+    [ordertotal] => 780.00
+    [description] => GCS 2026 Fall Semester
+    [comments] => 
+    [tranid] => 99784293
+)
+
+OrderItem:
+local_gcs\orderitem Object
+(
+    [id] => 3252
+    [orderid] => 2969
+    [productcode] => CH501
+    [unitprice] => 780.00
+    [qty] => 1
+    [qtyprice] => 780.00
+    [comments] => 
+)
+
+RFpeos:
+local_gcs\regfox_product Object
+(
+    [id] => 162
+    [regid] => 313
+    [productcode] => CH501
+    [unitprice] => 780.00
+    [qty] => 1
+    [qtyprice] => 780.00
+    [processedtime] => 0
+    [itemid] => 0
+)
+
+CTR:
+local_gcs\classes_taken Object
+(
+    [id] => 0
+    [termyear] => 2026
+    [termcode] => 3
+    [coursecode] => CH501
+    [studentid] => 555
+    [idnumber] => 1165353
+    [shorttitleoverride] => 
+    [titleoverride] => 
+    [credittypecode] => CR
+    [gradecode] => 
+    [coursehoursoverride] => 0
+    [registrationdate] => 1789415438
+    [tuitionpaid] => 780
+    [completiondate] => 
+    [canceldate] => 
+    [comments] => 
+    [assignedcoursecode] => 
+    [elective] => 0
+    [scholarshippedamount] => 0
+    [scholarshippedadjustment] => 0
+    [scholarshipid] => 0
+    [agreementsigned] => 
+    [agreementid] => 0
+    [ordernumber] => 2969
+    [linenumber] => 0
+    [fee] => 0.00
+    [classtuition] => 780
+    [ordertotal] => 780
+    [studentpaid] => 780.00
+    [regfoxcode] => 
+    [orderitemid] => 3252
+    [manualpricing] => 0
+    [changeddate] => 
+    [changedbyuserid] => 0
+)
+
+-----------------------------------

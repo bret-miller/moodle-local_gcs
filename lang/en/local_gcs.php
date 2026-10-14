@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -38,6 +39,7 @@ $string['menufolderadmin'] = 'Program Management';
 $string['menufolderreports'] = 'Program Management Reports';
 $string['menufolderstud'] = 'Student Reports';
 $string['menumenu'] = '{pluginname} Menu';
+$string['menuorders'] = 'Orders';
 $string['menupermitted_courses'] = 'Permitted Courses';
 $string['menuprogram_completion'] = 'Program Completion';
 $string['menuprogram_requirements'] = 'Program Requirements';
@@ -77,6 +79,12 @@ $string['setting_livesites'] = 'Host names that are live/production (Live) insta
 $string['setting_livesites_desc'] = 'Comma-separated list of host names that will be labeled "Live".';
 $string['setting_notificationsenabled'] = 'Enable routine notifications on non-live instances?';
 $string['setting_notificationsenabled_desc'] = 'When enabled, notification emails are sent Otherwise they are suppressed.';
+$string['setting_rfsecret'] = 'RegFox signing secret for webhook posts.';
+$string['setting_rfsecret_desc'] = 'Used to verify that a webhook post actually came from RegFox Find it in the webhook settings in RegFox.';
+$string['setting_unmatchedregistrant'] = 'Unmatched registrant handling';
+$string['setting_unmatchedregistrant_desc'] = 'How an unmatched registrant for product or class is handled.';
+$string['setting_unmatchedregistrant_manual'] = 'Manual matching process';
+$string['setting_unmatchedregistrant_autoadd'] = 'Automaticaly add student and user';
 $string['taskdailyautomation'] = 'Daily Automation';
 $string['taskprocessagreements'] = 'Process enrollment agreements';
 $string['taskprocessregfox'] = 'Process RegFox registration webhooks';

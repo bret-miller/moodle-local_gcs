@@ -4,3 +4,9 @@
 .local-gcs-htmlpage .gcscontent td,
 .local-gcs-htmlpage .gcscontent th { padding: 5px; border: 1px solid lightgray; }
 .local-gcs-htmlpage .gcscontent tr.even td { background-color: lightgray; }
+
+.gcsdialog { min-width: 80%; }
+.gcsdialog .field { display:block; float: left; margin: 15px; }
+.gcsdialog .field input { margin-left: 10px; width: 200px;}
+.gcsdialog .field.short input { width: 60px;}
+.gcsdialog .field.long  input { width: 400px;}

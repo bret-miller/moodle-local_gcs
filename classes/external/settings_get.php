@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -31,7 +32,6 @@ use external_multiple_structure;
 use external_single_structure;
 use external_value;
 require_once($_SERVER['DOCUMENT_ROOT'].'/lib/externallib.php');
-//require_once(__dir__.'/../settings.php');
 
 require_login();
 
@@ -67,14 +67,14 @@ class settings_get extends \external_api {
      * @return settings object
      */
     public static function execute() {
-		$arr=(object) [];
+        $arr = (object) [];
         $settings = new \local_gcs\settings();
-		$arr->menuadmin = $settings->menuadmin;
-		$arr->menustudent = $settings->menustudent;
-		$arr->logourl = (string) $settings->logourl;
-		$arr->printlogoenabled = (bool) $settings->printlogoenabled;
-		$arr->version = $settings->version;
-		$arr->release = $settings->release;
+        $arr->menuadmin = $settings->menuadmin;
+        $arr->menustudent = $settings->menustudent;
+        $arr->logourl = (string) $settings->logourl;
+        $arr->printlogoenabled = (bool) $settings->printlogoenabled;
+        $arr->version = $settings->version;
+        $arr->release = $settings->release;
         return $arr;
     }
 }

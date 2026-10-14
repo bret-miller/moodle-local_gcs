@@ -1,0 +1,409 @@
+
+
+<!--
+_REQUEST:
+Array
+(
+)
+
+
+
+_SERVER:
+Array
+(
+    [USER] => gcswww
+    [HOME] => /home/gcswww
+    [SCRIPT_NAME] => /local/gcs/regfox_webhook.php
+    [REQUEST_URI] => /local/gcs/regfox_webhook.php
+    [QUERY_STRING] => 
+    [REQUEST_METHOD] => POST
+    [SERVER_PROTOCOL] => HTTP/2.0
+    [GATEWAY_INTERFACE] => CGI/1.1
+    [REMOTE_PORT] => 56738
+    [SCRIPT_FILENAME] => /home/gcswww/learn.gcs.edu/local/gcs/regfox_webhook.php
+    [SERVER_ADMIN] => support@gcs.edu
+    [CONTEXT_DOCUMENT_ROOT] => /home/gcswww/learn.gcs.edu
+    [CONTEXT_PREFIX] => 
+    [REQUEST_SCHEME] => https
+    [DOCUMENT_ROOT] => /home/gcswww/learn.gcs.edu
+    [REMOTE_ADDR] => 34.218.183.77
+    [SERVER_PORT] => 443
+    [SERVER_ADDR] => 173.230.128.172
+    [SERVER_NAME] => learn.gcs.edu
+    [SERVER_SOFTWARE] => Apache/2.4.69 (Ubuntu)
+    [SERVER_SIGNATURE] => <address>Apache/2.4.69 (Ubuntu) Server at learn.gcs.edu Port 443</address>
+
+    [PATH] => /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin
+    [HTTP_HOST] => learn.gcs.edu
+    [HTTP_ACCEPT_ENCODING] => gzip
+    [CONTENT_LENGTH] => 3503
+    [HTTP_X_WEBCONNEX_INTEGRATION_ID] => 37558
+    [CONTENT_TYPE] => application/json
+    [HTTP_USER_AGENT] => Webconnex-Divvy
+    [HTTP_X_WEBCONNEX_SIGNATURE] => 1664cd07b0f389d28762775bc6a09d5da4ed5e92012e3b1a3b554ff47d174c74
+    [HTTP_X_WEBCONNEX_DELIVERY] => 72e8099e9ce5415abb99c1b6635c1f7d
+    [HTTP_X_WEBCONNEX_EVENT] => registration
+    [proxy-nokeepalive] => 1
+    [SSL_TLS_SNI] => learn.gcs.edu
+    [HTTPS] => on
+    [H2_STREAM_TAG] => 68559-7534-1
+    [H2_STREAM_ID] => 1
+    [H2_PUSHED_ON] => 
+    [H2_PUSHED] => 
+    [H2_PUSH] => off
+    [H2PUSH] => off
+    [HTTP2] => on
+    [SCRIPT_URI] => https://learn.gcs.edu/local/gcs/regfox_webhook.php
+    [SCRIPT_URL] => /local/gcs/regfox_webhook.php
+    [FCGI_ROLE] => RESPONDER
+    [PHP_SELF] => /local/gcs/regfox_webhook.php
+    [REQUEST_TIME_FLOAT] => 1791412636.2484
+    [REQUEST_TIME] => 1791412636
+)
+
+
+
+POST data:
+{"eventId":82041661,"eventType":"registration","accountId":24840,"formId":368668,"customerId":68083378,"data":{"id":"01M4C86Y2GSJC2ZM1XJ","lookupId":82041661,"customerId":68083378,"billing":{"address":{"city":"London","country":"US","postalCode":"40741","state":"KY","street1":"2046 Sinking Creek Rd"},"card":{"cardNumber":"VISA-6131","expMonth":1,"expYear":2029},"check":{},"email":"gina.caldwell@cornerstoneky.com","phone":"+18593517987","name":{"first":"Gina","last":"Caldwell"},"paymentMethod":"APPLE_PAY"},"transactionId":101310577,"transactionReference":"e28fe2152d2041c09b1d820a99249bb5","orderStatus":"completed","orderNumber":"GCSTRANSCRIPTGW9000W","registrants":[{"id":"01M4C86Y305SAR67NHZ","lookupId":93048349,"data":[{"key":"transcriptFor","label":"Transcript For:","options":[{"amount":"0","discount":"0","key":"au","label":"Ambassador College / University","type":"multipleChoiceOption","value":true}],"type":"multipleChoice","value":"au"},{"key":"registrationOptions","label":"Delivery Options","options":[{"amount":"25","discount":"0","key":"option1","label":"Digital Delivery","price":"15","type":"regOption","value":true}],"type":"regOptions","value":"option1"},{"amount":"0","discount":"0","key":"add100ForGeorgia","label":"Priority processing","type":"checkbox","value":true},{"first":{"label":"First Name","type":"nameField","value":"Regina"},"key":"name","label":"Name","last":{"label":"Last Name","type":"nameField","value":"Caldwell"},"middleInitial":{"label":"M.I.","type":"nameField","value":"Gwen"},"type":"name"},{"key":"email","label":"Email","type":"email","value":"regina.gwen.caldwell@gmail.com"},{"key":"phone","label":"Phone Number","optIn":false,"phoneType":"MOBILE","type":"phone","value":"+18593517987"},{"key":"dateOfBirth","label":"Date of Birth","type":"birthDate","value":"1967-09-20"},{"key":"ssn","label":"SSN (last 4-digits)","type":"textField","value":"7960"},{"city":{"label":"City","type":"textField","value":"London"},"country":{"label":"Country","type":"textField","value":"US"},"key":"address","label":"Address","postalCode":{"label":"ZIP/Postal Code","type":"textField","value":"40741"},"state":{"label":"State","type":"textField","value":"KY"},"street1":{"label":"Street Address","type":"textField","value":"2046 Sinking Creek Road"},"type":"address"},{"key":"whereToSend","label":"Delivery Instructions","options":[{"amount":"0","discount":"0","key":"inst","label":"Institution","type":"multipleChoiceOption","value":true}],"type":"multipleChoice","value":"inst"},{"key":"institutionName","label":"Institution Name","type":"textField","value":"somerset community college"},{"key":"email2","label":"Email","type":"email","value":"somerset-studentrecords@kctcs.edu"},{"city":{"label":"City","type":"textField","value":"Somerset"},"country":{"label":"Country","type":"textField","value":"US"},"key":"institutionAddress","label":"Institution Address","postalCode":{"label":"ZIP/Postal Code","type":"textField","value":"42501"},"state":{"label":"State","type":"textField","value":"KY"},"street1":{"label":"Street Address","type":"textField","value":"808 Monticello Street"},"type":"address"},{"key":"terms","label":"Transcript Policies","signature":false,"type":"tos","value":true},{"key":"comments","label":"Questions or comments","type":"textField","value":""}],"amount":25}],"registrationTimestamp":"2026-10-07T22:37:11Z","total":25,"formName":"Transcript Request","currency":"USD","deductibleTotal":0},"meta":{"name":"GCS Products","appKey":"RFPROD"}}
+
+
+
+decoded data:
+stdClass Object
+(
+    [eventId] => 82041661
+    [eventType] => registration
+    [accountId] => 24840
+    [formId] => 368668
+    [customerId] => 68083378
+    [data] => stdClass Object
+        (
+            [id] => 01M4C86Y2GSJC2ZM1XJ
+            [lookupId] => 82041661
+            [customerId] => 68083378
+            [billing] => stdClass Object
+                (
+                    [address] => stdClass Object
+                        (
+                            [city] => London
+                            [country] => US
+                            [postalCode] => 40741
+                            [state] => KY
+                            [street1] => 2046 Sinking Creek Rd
+                        )
+
+                    [card] => stdClass Object
+                        (
+                            [cardNumber] => VISA-6131
+                            [expMonth] => 1
+                            [expYear] => 2029
+                        )
+
+                    [check] => stdClass Object
+                        (
+                        )
+
+                    [email] => gina.caldwell@cornerstoneky.com
+                    [phone] => +18593517987
+                    [name] => stdClass Object
+                        (
+                            [first] => Gina
+                            [last] => Caldwell
+                        )
+
+                    [paymentMethod] => APPLE_PAY
+                )
+
+            [transactionId] => 101310577
+            [transactionReference] => e28fe2152d2041c09b1d820a99249bb5
+            [orderStatus] => completed
+            [orderNumber] => GCSTRANSCRIPTGW9000W
+            [registrants] => Array
+                (
+                    [0] => stdClass Object
+                        (
+                            [id] => 01M4C86Y305SAR67NHZ
+                            [lookupId] => 93048349
+                            [data] => Array
+                                (
+                                    [0] => stdClass Object
+                                        (
+                                            [key] => transcriptFor
+                                            [label] => Transcript For:
+                                            [options] => Array
+                                                (
+                                                    [0] => stdClass Object
+                                                        (
+                                                            [amount] => 0
+                                                            [discount] => 0
+                                                            [key] => au
+                                                            [label] => Ambassador College / University
+                                                            [type] => multipleChoiceOption
+                                                            [value] => 1
+                                                        )
+
+                                                )
+
+                                            [type] => multipleChoice
+                                            [value] => au
+                                        )
+
+                                    [1] => stdClass Object
+                                        (
+                                            [key] => registrationOptions
+                                            [label] => Delivery Options
+                                            [options] => Array
+                                                (
+                                                    [0] => stdClass Object
+                                                        (
+                                                            [amount] => 25
+                                                            [discount] => 0
+                                                            [key] => option1
+                                                            [label] => Digital Delivery
+                                                            [price] => 15
+                                                            [type] => regOption
+                                                            [value] => 1
+                                                        )
+
+                                                )
+
+                                            [type] => regOptions
+                                            [value] => option1
+                                        )
+
+                                    [2] => stdClass Object
+                                        (
+                                            [amount] => 0
+                                            [discount] => 0
+                                            [key] => add100ForGeorgia
+                                            [label] => Priority processing
+                                            [type] => checkbox
+                                            [value] => 1
+                                        )
+
+                                    [3] => stdClass Object
+                                        (
+                                            [first] => stdClass Object
+                                                (
+                                                    [label] => First Name
+                                                    [type] => nameField
+                                                    [value] => Regina
+                                                )
+
+                                            [key] => name
+                                            [label] => Name
+                                            [last] => stdClass Object
+                                                (
+                                                    [label] => Last Name
+                                                    [type] => nameField
+                                                    [value] => Caldwell
+                                                )
+
+                                            [middleInitial] => stdClass Object
+                                                (
+                                                    [label] => M.I.
+                                                    [type] => nameField
+                                                    [value] => Gwen
+                                                )
+
+                                            [type] => name
+                                        )
+
+                                    [4] => stdClass Object
+                                        (
+                                            [key] => email
+                                            [label] => Email
+                                            [type] => email
+                                            [value] => regina.gwen.caldwell@gmail.com
+                                        )
+
+                                    [5] => stdClass Object
+                                        (
+                                            [key] => phone
+                                            [label] => Phone Number
+                                            [optIn] => 
+                                            [phoneType] => MOBILE
+                                            [type] => phone
+                                            [value] => +18593517987
+                                        )
+
+                                    [6] => stdClass Object
+                                        (
+                                            [key] => dateOfBirth
+                                            [label] => Date of Birth
+                                            [type] => birthDate
+                                            [value] => 1967-09-20
+                                        )
+
+                                    [7] => stdClass Object
+                                        (
+                                            [key] => ssn
+                                            [label] => SSN (last 4-digits)
+                                            [type] => textField
+                                            [value] => 7960
+                                        )
+
+                                    [8] => stdClass Object
+                                        (
+                                            [city] => stdClass Object
+                                                (
+                                                    [label] => City
+                                                    [type] => textField
+                                                    [value] => London
+                                                )
+
+                                            [country] => stdClass Object
+                                                (
+                                                    [label] => Country
+                                                    [type] => textField
+                                                    [value] => US
+                                                )
+
+                                            [key] => address
+                                            [label] => Address
+                                            [postalCode] => stdClass Object
+                                                (
+                                                    [label] => ZIP/Postal Code
+                                                    [type] => textField
+                                                    [value] => 40741
+                                                )
+
+                                            [state] => stdClass Object
+                                                (
+                                                    [label] => State
+                                                    [type] => textField
+                                                    [value] => KY
+                                                )
+
+                                            [street1] => stdClass Object
+                                                (
+                                                    [label] => Street Address
+                                                    [type] => textField
+                                                    [value] => 2046 Sinking Creek Road
+                                                )
+
+                                            [type] => address
+                                        )
+
+                                    [9] => stdClass Object
+                                        (
+                                            [key] => whereToSend
+                                            [label] => Delivery Instructions
+                                            [options] => Array
+                                                (
+                                                    [0] => stdClass Object
+                                                        (
+                                                            [amount] => 0
+                                                            [discount] => 0
+                                                            [key] => inst
+                                                            [label] => Institution
+                                                            [type] => multipleChoiceOption
+                                                            [value] => 1
+                                                        )
+
+                                                )
+
+                                            [type] => multipleChoice
+                                            [value] => inst
+                                        )
+
+                                    [10] => stdClass Object
+                                        (
+                                            [key] => institutionName
+                                            [label] => Institution Name
+                                            [type] => textField
+                                            [value] => somerset community college
+                                        )
+
+                                    [11] => stdClass Object
+                                        (
+                                            [key] => email2
+                                            [label] => Email
+                                            [type] => email
+                                            [value] => somerset-studentrecords@kctcs.edu
+                                        )
+
+                                    [12] => stdClass Object
+                                        (
+                                            [city] => stdClass Object
+                                                (
+                                                    [label] => City
+                                                    [type] => textField
+                                                    [value] => Somerset
+                                                )
+
+                                            [country] => stdClass Object
+                                                (
+                                                    [label] => Country
+                                                    [type] => textField
+                                                    [value] => US
+                                                )
+
+                                            [key] => institutionAddress
+                                            [label] => Institution Address
+                                            [postalCode] => stdClass Object
+                                                (
+                                                    [label] => ZIP/Postal Code
+                                                    [type] => textField
+                                                    [value] => 42501
+                                                )
+
+                                            [state] => stdClass Object
+                                                (
+                                                    [label] => State
+                                                    [type] => textField
+                                                    [value] => KY
+                                                )
+
+                                            [street1] => stdClass Object
+                                                (
+                                                    [label] => Street Address
+                                                    [type] => textField
+                                                    [value] => 808 Monticello Street
+                                                )
+
+                                            [type] => address
+                                        )
+
+                                    [13] => stdClass Object
+                                        (
+                                            [key] => terms
+                                            [label] => Transcript Policies
+                                            [signature] => 
+                                            [type] => tos
+                                            [value] => 1
+                                        )
+
+                                    [14] => stdClass Object
+                                        (
+                                            [key] => comments
+                                            [label] => Questions or comments
+                                            [type] => textField
+                                            [value] => 
+                                        )
+
+                                )
+
+                            [amount] => 25
+                        )
+
+                )
+
+            [registrationTimestamp] => 2026-10-07T22:37:11Z
+            [total] => 25
+            [formName] => Transcript Request
+            [currency] => USD
+            [deductibleTotal] => 0
+        )
+
+    [meta] => stdClass Object
+        (
+            [name] => GCS Products
+            [appKey] => RFPROD
+        )
+
+)
+
+
+
+

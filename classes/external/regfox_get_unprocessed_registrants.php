@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -44,7 +45,7 @@ class regfox_get_unprocessed_registrants extends \external_api {
     /**
      * Returns description of method parameters
      * @return external_function_parameters
-    */
+     */
     public static function execute_parameters() {
         return new external_function_parameters([
         ]);
@@ -54,7 +55,7 @@ class regfox_get_unprocessed_registrants extends \external_api {
      * @return external_external_multiple_structure
      */
     public static function execute_returns() {
-		$rf = new regfoxregistrantrecord();
+        $rf = new regfoxregistrantrecord();
         return new external_multiple_structure($rf->rec);
     }
     /**
@@ -63,10 +64,6 @@ class regfox_get_unprocessed_registrants extends \external_api {
      */
     public static function execute() {
         $recs = \local_gcs\data::get_regfox_registrants_unprocessed();
-        $f = fopen(__DIR__ . "/debug-rfunrp.log", "w");
-        fwrite($f, print_r($recs, true));
-        fwrite($f, "------------------------------------------------------------------------------------------\n");
-        fclose($f);
         return $recs;
     }
 }

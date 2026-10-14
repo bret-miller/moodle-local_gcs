@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -29,7 +30,7 @@ namespace local_gcs;
  */
 class settings {
     /** @var string name of the program manqagement plugin */
-    public $pluginnamne;
+    public $pluginname;
     /** @var string name of the program manqagement menu item */
     public $menuadmin;
     /** @var string name of the student menu item */
@@ -38,6 +39,10 @@ class settings {
     public $logourl;
     /** @var boolean print the logo on reports? */
     public $printlogoenabled;
+    /** @var string RegFox signing secret for webhook posts. */
+    public $rfsecret;
+    /** @var string unmatched registrant handling option */
+    public $unmatchedregistrant;
     /** @var string email address to send notifications from */
     public $fromemail;
     /** @var string email addresses to send notifications to */
@@ -60,25 +65,45 @@ class settings {
      */
     public function __construct() {
         $config = get_config('local_gcs');
-        if (property_exists($config,'pluginname')) {
-            $this->pluginname = $config->pluginname;
-        } else {
-            $this->pluginname = get_string('pluginname', 'local_gcs');
-        }
-        $pluginman = \core_plugin_manager::instance();
-        $plugininfo = $pluginman->get_plugins();
-        $this->menuadmin = $config->menuadmin;
-        $this->menustudent = $config->menustudent;
-        $this->printlogoenabled = $config->printlogoenabled;
-        $this->version = $config->version;
-        $this->release = $plugininfo['local']['gcs']->release;
-        $this->logourl = \moodle_url::make_pluginfile_url(\context_system::instance()->id, 'local_gcs', 'logo', null,
-            null, $config->printlogo);
-        $this->fromemail = $config->fromemail;
-        $this->notificationemails = explode(',', $config->notificationemails);
-		$this->notificationenabled = $config->notificationsenabled;
-		$this->livesites = $config->livesites;
-		$this->devsites = $config->devsites;
-		$this->testsites = $config->testsites;
+		if ($config) {
+			if (property_exists($config, 'pluginname')) {
+				$this->pluginname = $config->pluginname;
+			} else {
+				$this->pluginname = get_string('pluginname', 'local_gcs');
+			}
+			$pluginman = \core_plugin_manager::instance();
+			$plugininfo = $pluginman->get_plugins();
+			$this->menuadmin = $this::get_property_string($config, 'menuadmin');
+			$this->menustudent = $this::get_property_string($config, 'menustudent');
+			$this->printlogoenabled = $this::get_property_checkbox($config, 'printlogoenabled');
+			$this->version = $this::get_property_string($config, 'version');
+			$this->release = $plugininfo['local']['gcs']->release;
+			$this->logourl = \moodle_url::make_pluginfile_url(\context_system::instance()->id, 'local_gcs', 'logo', null,
+				null, $this::get_property_string($config, 'printlogo'));
+			$this->rfsecret = $this::get_property_string($config, 'rfsecret');
+			$this->unmatchedregistrant = $this::get_property_string($config, 'unmatchedregistrant');
+			$this->fromemail = $this::get_property_string($config, 'fromemail');
+			$this->notificationemails = explode(',', $this::get_property_string($config, 'notificationemails'));
+			$this->notificationenabled = $this::get_property_checkbox($config, 'notificationsenabled');
+			$this->livesites = $this::get_property_string($config, 'livesites');
+			$this->devsites = $this::get_property_string($config, 'devsites');
+			$this->testsites = $this::get_property_string($config, 'testsites');
+		}
+    }
+	
+	private function get_property_string($config, $property) {
+		$retval = '';
+		if (property_exists($config, $property)) {
+			$retval = $config->{$property};
+		}
+		return $retval;
+	}
+	
+	private function get_property_checkbox($config, $property) {
+		$retval = '0';
+		if (property_exists($config, $property)) {
+			$retval = $config->{$property};
+		}
+		return $retval;
 	}
 }

@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -24,24 +25,22 @@
 
 namespace local_gcs\external;
 
-defined('MOODLE_INTERNAL') || die();
-
 use external_single_structure;
 use external_value;
 
 class enrollmentagreementrecord {
     public $recdef;
-    
+
     /**
      * Initializes the class record field list definition
      */
     public function __construct() {
         $this->recdef = [
-			'id' => new external_value(PARAM_INT, 'Identity Key|ro'),
-			'seqn' => new external_value(PARAM_INT, 'Old Sequence Number|nolist|ro'),
-			'credittype' => new external_value(PARAM_TEXT, 'Credit Type Code'),
-			'agreement' => new external_value(PARAM_TEXT, 'Agreement Text|nolist'),
-			'adddate' => new external_value(PARAM_INT, 'Add Date|date'),
-		];
+            'id' => new external_value(PARAM_INT, 'Identity Key|ro'),
+            'seqn' => new external_value(PARAM_INT, 'Old Sequence Number|nolist|ro'),
+            'credittype' => new external_value(PARAM_TEXT, 'Credit Type Code'),
+            'agreement' => new external_value(PARAM_TEXT, 'Agreement Text|nolist'),
+            'adddate' => new external_value(PARAM_INT, 'Add Date|date'),
+        ];
     }
 }

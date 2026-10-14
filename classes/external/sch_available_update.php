@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -46,7 +47,7 @@ class sch_available_update extends \external_api {
      * @return external_function_parameters
      */
     public static function execute_parameters() {
-		$def = new schavailablerecord();
+        $def = new schavailablerecord();
         return new external_function_parameters([
             'rec' => new external_single_structure($def->recdef, 'scholarships available Record', VALUE_REQUIRED),
         ]);
@@ -56,15 +57,14 @@ class sch_available_update extends \external_api {
      * @return nothing
      */
     public static function execute_returns() {
-		$def = new schavailablerecord();
+        $def = new schavailablerecord();
         return new external_single_structure($def->recdef);
     }
     /**
      * Update an scholarships available record
-     * @param object $rec scholarships availablerecord
+     * @param object/array $rec scholarships availablerecord
      */
     public static function execute($rec) {
-        $rec = (object) $rec;
         return \local_gcs\data::update_sch_available($rec);
     }
 }

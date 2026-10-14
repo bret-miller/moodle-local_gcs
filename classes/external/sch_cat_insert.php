@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -66,11 +67,10 @@ class sch_cat_insert extends \external_api {
     }
     /**
      * Get current list of programs
-     * @param  object $schcatrec  scholarship category record without id
-     * @return object $schcatrec  scholarship category record with id
+     * @param  object/array scholarship category record without id
+     * @return object scholarship category record with id
      */
-    public static function execute($schcatrec) {
-        $programs = \local_gcs\data::insert_sch_cat($schcatrec);
-        return $programs;
+    public static function execute($rec) {
+        return \local_gcs\data::insert_sch_cat($rec);
     }
 }

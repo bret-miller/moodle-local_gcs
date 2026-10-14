@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -17,7 +18,7 @@
  * Insert an classes taken record for GCS Program Management
  *
  * @package    local_gcs
- * @copyright  2023 Grace Communion Seminary
+ * @copyright  2023-2025 Grace Communion Seminary
  * @author     Bret Miller
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -46,7 +47,7 @@ class classes_taken_insert extends \external_api {
      * @return external_function_parameters
      */
     public static function execute_parameters() {
-		$def = new classtakenrecord();
+        $def = new classtakenrecord();
         return new external_function_parameters([
             'rec' => new external_single_structure($def->recdef, 'Classes Taken Record', VALUE_REQUIRED),
         ]);
@@ -56,15 +57,14 @@ class classes_taken_insert extends \external_api {
      * @return object classes taken record
      */
     public static function execute_returns() {
-		$def = new classtakenrecord();
+        $def = new classtakenrecord();
         return new external_single_structure($def->recdef);
     }
     /**
      * Insert an classes taken record
-     * @param object $rec classes taken record
+     * @param object/array $rec classes taken record
      */
     public static function execute($rec) {
-        $srec = \local_gcs\data::insert_classes_taken($rec);
-        return $srec;
+        return \local_gcs\data::insert_classes_taken($rec);
     }
 }

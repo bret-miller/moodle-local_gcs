@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -717,6 +718,28 @@ $functions = [
             'gcs',
         ],
     ],
+    'local_gcs_course_get_by_coursecode' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\course_get_by_coursecode',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Retrieves a course record.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
     'local_gcs_course_update' => [
         // The name of the namespaced class that the function is located in.
         'classname'   => 'local_gcs\external\course_update',
@@ -830,7 +853,7 @@ $functions = [
     ],
     'local_gcs_class_get_by_code_and_term' => [
         // The name of the namespaced class that the function is located in.
-        'classname'   => 'local_gcs\external\class_get',
+        'classname'   => 'local_gcs\external\class_get_by_code_and_term',
 
         // A brief, human-readable, description of the web service function.
         'description' => 'Retrieves a class record for coursecode and term.',
@@ -1008,6 +1031,29 @@ $functions = [
             'gcs',
         ],
     ],
+    // The name of your web service function.
+    'local_gcs_classes_taken_get_currently_enrolled' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\classes_taken_currently_enrolled_get',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Retrieves the list of classes taken in the current term enrolled in moodle.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
     'local_gcs_classes_taken_get' => [
         // The name of the namespaced class that the function is located in.
         'classname'   => 'local_gcs\external\classes_taken_get',
@@ -1030,12 +1076,56 @@ $functions = [
             'gcs',
         ],
     ],
+    'local_gcs_classes_taken_get_by_orderitemid' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\classes_taken_get_by_orderitemid',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Retrieves a classes taken record list by orderitemid.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
     'local_gcs_classes_taken_get_by_stu_year' => [
         // The name of the namespaced class that the function is located in.
         'classname'   => 'local_gcs\external\classes_taken_get_by_stu_year',
 
         // A brief, human-readable, description of the web service function.
         'description' => 'Retrieves a classes taken record by logical key.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    'local_gcs_classes_taken_get_by_term' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\classes_taken_get_by_term',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Retrieves a classes taken record by term.',
 
         // Options include read, and write.
         'type'        => 'read',
@@ -2270,6 +2360,465 @@ $functions = [
             'gcs',
         ],
     ],
+    'local_gcs_table_record_dependencies' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\table_record_dependencies',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Retrieves a list of table names and record ids of record dependents.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    'local_gcs_table_field_def_get_by_tableid' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\table_field_def_get_by_tableid',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Retrieves a list of field definitions given a tableid.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    'local_gcs_table_field_def_get' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\table_field_def_get',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Retrieves a field definition record given its id.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    'local_gcs_table_field_def_update' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\table_field_def_update',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Updates a field definition record.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    'local_gcs_table_field_def_insert' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\table_field_def_insert',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Inserts a new field definition record.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    'local_gcs_table_field_def_delete' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\table_field_def_delete',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Deletes a field definition record.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    // The name of your web service function.
+    'local_gcs_orders_get_all' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\orders_get_all',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Retrieves the current list of all orders.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    'local_gcs_orders_get_by_studentid' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\orders_get_by_studentid',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Retrieves a list of orders given a studentid.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    'local_gcs_order_get' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\order_get',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Retrieves an order record given its id.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    'local_gcs_order_update' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\order_update',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Updates an order record.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    'local_gcs_order_insert' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\order_insert',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Inserts a new order record.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    'local_gcs_order_delete' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\order_delete',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Deletes a order record.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    'local_gcs_orderitems_get_by_orderid' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\orderitems_get_by_orderid',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Retrieves a list of order items given an orderid.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    'local_gcs_orderitems_get_by_studentid' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\orderitems_get_by_studentid',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Retrieves a list of order items given a studentid.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    'local_gcs_orderitem_get' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\orderitem_get',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Retrieves an order item record given its id.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    'local_gcs_orderitem_update' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\orderitem_update',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Updates an order item record.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    'local_gcs_orderitem_insert' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\orderitem_insert',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Inserts a new order item record.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    'local_gcs_orderitem_delete' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\orderitem_delete',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Deletes a order item record.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+    // Generate a randon passphrase.
+    'local_gcs_generate_passphrase' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\generate_passphrase',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Generates and returns a random passphrase.',
+
+        // Options include read, and write.
+        'type'        => 'read',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+
+/*
+    // Create new users.
+    'local_gcs_users_create' => [
+        // The name of the namespaced class that the function is located in.
+        'classname'   => 'local_gcs\external\users_create',
+
+        // A brief, human-readable, description of the web service function.
+        'description' => 'Creates new users.',
+
+        // Options include read, and write.
+        'type'        => 'write',
+
+        // Whether the service is available for use in AJAX calls from the web.
+        'ajax'        => true,
+
+        // An optional list of services where the function will be included.
+        'services' => [
+            // A standard Moodle install includes one default service:
+            // - MOODLE_OFFICIAL_MOBILE_SERVICE.
+            // Specifying this service means that your function will be available for
+            // use in the Moodle Mobile App.
+            'gcs',
+        ],
+    ],
+*/
+	// Redefine the core_user_create_users function
+    'local_gcs_users_create' => array(
+        'classname' => 'core_user_external',
+        'methodname' => 'create_users',
+        'classpath' => 'user/externallib.php',
+        'description' => 'Create users.',
+        'type' => 'write',
+        'ajax'        => true,
+        'capabilities' => 'moodle/user:create',
+        'services' => ['gcs'],
+
+    ),
+	
 ];
 $functionlist = array_keys($functions);
 $settings = new \local_gcs\settings();

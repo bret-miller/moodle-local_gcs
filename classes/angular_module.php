@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -40,13 +41,17 @@ class angular_module implements renderable {
     public $inlinecss;
     /** @var string contents to render the app in the body of the page */
     public $appcode;
-    /** @var array scripts to loa
+    /** @var array scripts to load */
     public $scripts;
+    /** @var bool flag to indicate the body tag and not one of its children is being processed */
+    public $inbody;
     /** @var app index.html modification time */
     public $modtime;
     /** @var app definition is from cache */
     public $cachetime;
-    /** @var app definition from cache */
+    /** @var bool flag to indicate from cache */
+    public $fromcache;
+    /** @var cache array */
     public $cache;
 
     /**

@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -24,29 +25,28 @@
 
 namespace local_gcs\external;
 
-defined('MOODLE_INTERNAL') || die();
-
 use external_single_structure;
 use external_value;
 
 class courserecord {
     public $recdef;
-    
+
     /**
      * Initializes the class record field list definition
      */
     public function __construct() {
         $this->recdef = [
-			'id' => new external_value(PARAM_INT, 'course record id'),
-			'coursecode' => new external_value(PARAM_TEXT, 'course code'),
-			'shorttitle' => new external_value(PARAM_TEXT, 'title of course, shortened for when space is limited'),
-			'title' => new external_value(PARAM_TEXT, 'title of course'),
-			'description' => new external_value(PARAM_TEXT, 'course description text'),
-			'coursehours' => new external_value(PARAM_INT, 'number of academic hours given for this course'),
-			'lectures' => new external_value(PARAM_INT, 'number of lectures in course'),
-			'requiredtextbooks' => new external_value(PARAM_TEXT, 'textbooks required for this course'),
-			'defaultinstructor' => new external_value(PARAM_INT, 'user id of default instructor'),
-			'comments' => new external_value(PARAM_TEXT, 'other miscellaneous comments'),
-		];
+            'id' => new external_value(PARAM_INT, 'course record id'),
+            'coursecode' => new external_value(PARAM_TEXT, 'course code'),
+            'shorttitle' => new external_value(PARAM_TEXT, 'title of course, shortened for when space is limited'),
+            'title' => new external_value(PARAM_TEXT, 'title of course'),
+            'description' => new external_value(PARAM_TEXT, 'course description text'),
+            'coursehours' => new external_value(PARAM_INT, 'number of academic hours given for this course'),
+            'lectures' => new external_value(PARAM_INT, 'number of lectures in course'),
+            'requiredtextbooks' => new external_value(PARAM_TEXT, 'textbooks required for this course'),
+            'defaultinstructor' => new external_value(PARAM_INT, 'user id of default instructor'),
+            'extrafee' => new external_value(PARAM_FLOAT, 'Extra Fee'),
+            'comments' => new external_value(PARAM_TEXT, 'other miscellaneous comments'),
+        ];
     }
 }

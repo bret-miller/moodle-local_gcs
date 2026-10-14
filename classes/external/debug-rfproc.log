@@ -1,0 +1,62 @@
+Array
+(
+    [processed] => 1
+    [registrant] => stdClass Object
+        (
+            [id] => 98
+            [email] => angietabin87@gmail.com
+            [firstname] => Angelita
+            [lastname] => Tabin
+            [scholarshipcode] => 
+            [amount] => 367.50
+            [tranid] => 231
+            [processedtime] => 1725901593
+            [studentid] => 336
+        )
+
+    [log] => --------------------------------------------------------------------------------
+Interactive: true
+Found order GCS20243-GW9000V, for registrant Angelita Tabin
+Found student id = 336  
+Created classes taken record:
+local_gcs\classes_taken Object
+(
+    [id] => 0
+    [termyear] => 2024
+    [termcode] => 3
+    [coursecode] => TH515
+    [studentid] => 336
+    [idnumber] => 1371451
+    [shorttitleoverride] => 
+    [titleoverride] => 
+    [credittypecode] => AUD
+    [gradecode] => 
+    [coursehoursoverride] => 0
+    [registrationdate] => 1725830236
+    [tuitionpaid] => 367.50
+    [classtuition] => 367.50
+    [completiondate] => 
+    [canceldate] => 
+    [comments] => 
+    [assignedcoursecode] => 
+    [elective] => 0
+    [scholarshippedamount] => 0
+    [scholarshippedadjustment] => 0
+    [scholarshipid] => 0
+    [agreementsigned] => 0
+    [agreementid] => 0
+    [ordernumber] => 0
+    [linenumber] => 0
+    [fee] => 
+    [studentpaid] => 367.50
+    [regfoxcode] => 
+    [manualpricing] => 0
+    [changeddate] => 
+    [changedbyuserid] => 0
+    [ordertotal] => 367.5
+)
+
+Reminded Angie Tabin to sign agreement for TH515 - Theological Ethics
+
+)
+------------------------------------------------------------------------------------------

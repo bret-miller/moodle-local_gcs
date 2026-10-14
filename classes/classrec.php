@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -33,6 +34,8 @@ class classrec {
     public $termcode;
     /** @var string course code */
     public $coursecode;
+    /** @var string status code */
+    public $statusecode;
     /** @var int number of lectures */
     public $lectures;
     /** @var string required textbooks */
@@ -47,12 +50,14 @@ class classrec {
     public $coursehours;
     /** @var int instructor */
     public $instructor;
+    /** @var float extrafee */
+    public $extrafee;
     /** @var string comments */
     public $comments;
 
     /**
      * Initializes a record
-     * 
+     *
      * @param none for blank record
      *     or id to read from database
      *     or object to build from object properties
@@ -73,7 +78,7 @@ class classrec {
             }
         } else if ($argc == 3) {
             // Read from database with course code and term.
-            $rec = data::get_class_by_code_and_term($args[0],$args[1],$args[2]);
+            $rec = data::get_class_by_code_and_term($args[0], $args[1], $args[2]);
             if ($rec) {
                 // Found the class record.
                 $this->fill($rec);
@@ -85,6 +90,7 @@ class classrec {
                     $this->termyear = $args[1];
                     $this->termcode = $args[2];
                     $this->coursecode = $crs->coursecode;
+                    $this->statuscode = $crs->statuscode;
                     $this->lectures = $crs->lectures;
                     $this->requiredtextbooks = $crs->requiredtextbooks;
                     $this->shorttitle = $crs->shorttitle;
@@ -92,10 +98,13 @@ class classrec {
                     $this->description = $crs->description;
                     $this->coursehours = $crs->coursehours;
                     $this->instructor = $crs->defaultinstructor;
+                    $this->extrafee = $crs->extrafee;
                     $this->comments = $crs->comments;
                     $this->save();
                 } else {
-                    // Need to alert someone--there isn't a course record.
+                    $msg = 'Could not create class record for course ' . $args[0] . '.' . PHP_EOL;
+                    $msg .= 'Course ' . $args[0] . ' does not exist.' . PHP_EOL;
+                    utils::send_notification_email('Missing Course ' . $args[0], $msg);
                 }
             }
         } else {
@@ -110,8 +119,9 @@ class classrec {
     private function blankrec() {
         $this->id = 0;
         $this->termyear = intval(date("Y"));
-        $this->termcode='';
+        $this->termcode = '';
         $this->coursecode = '';
+        $this->statuscode = '';
         $this->lectures = 0;
         $this->requiredtextbooks = '';
         $this->shorttitle = '';
@@ -119,6 +129,7 @@ class classrec {
         $this->description = '';
         $this->coursehours = 0;
         $this->instructor = 0;
+        $this->extrafee = 0;
         $this->comments = '';
     }
 
@@ -132,6 +143,7 @@ class classrec {
         $this->termyear = $rec->termyear;
         $this->termcode = $rec->termcode;
         $this->coursecode = $rec->coursecode;
+        $this->statuscode = $rec->statuscode;
         $this->lectures = $rec->lectures;
         $this->requiredtextbooks = $rec->requiredtextbooks;
         $this->shorttitle = $rec->shorttitle;
@@ -139,6 +151,7 @@ class classrec {
         $this->description = $rec->description;
         $this->coursehours = $rec->coursehours;
         $this->instructor = $rec->instructor;
+        $this->extrafee = $rec->extrafee;
         $this->comments = $rec->comments;
     }
     /**
@@ -146,7 +159,8 @@ class classrec {
      */
     public function save() {
         if ($this->id == 0) {
-            $this->id = data::insert_class($this);
+            $classrec = data::insert_class($this);
+			$this->id = $classrec->id;
         } else {
             data::update_class($this);
         }

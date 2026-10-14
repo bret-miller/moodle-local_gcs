@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -54,7 +55,7 @@ class classes_taken_get_all extends \external_api {
      * @return external_external_multiple_structure
      */
     public static function execute_returns() {
-		$def = new classtakenrecord();
+        $def = new classtakenrecord();
         return new external_multiple_structure(
             new external_single_structure($def->recdef)
         );
@@ -65,7 +66,6 @@ class classes_taken_get_all extends \external_api {
      * @return hash of classes taken records
      */
     public static function execute($stuid) {
-        $recs = \local_gcs\data::get_classes_taken_all($stuid);
-        return $recs;
+        return \local_gcs\data::get_classes_taken_all($stuid);
     }
 }

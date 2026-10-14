@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -50,7 +51,7 @@ function xmldb_local_gcs_upgrade($oldversion = 0) {
         $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
 
         // Adding indexes to table local_gcs_program.
-        $table->add_index('ix_program_code', XMLDB_INDEX_UNIQUE, ['program_code']);
+        $table->add_1('ix_program_code', XMLDB_INDEX_UNIQUE, ['program_code']);
 
         // Conditionally launch create table for local_gcs_program.
         if (!$dbman->table_exists($table)) {
@@ -644,7 +645,7 @@ function xmldb_local_gcs_upgrade($oldversion = 0) {
         $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
 
         // Adding indexes to table local_gcs_classes_taken.
-        $table->add_index('ix_studtermcourse', XMLDB_INDEX_UNIQUE, ['studentid', 'termyear', 'termcode', 'coursecode']);
+        $table->add_index('ix_studtermcourse', XMLDB_INDEX_NOTUNIQUE, ['studentid', 'termyear', 'termcode', 'coursecode']);
 
         // Conditionally launch create table for local_gcs_classes_taken.
         if (!$dbman->table_exists($table)) {
@@ -1175,11 +1176,11 @@ function xmldb_local_gcs_upgrade($oldversion = 0) {
             $dbman->add_field($table, $field);
         }
 
-        // Define field id to be added to local_gcs_regfox_class.
+        // Define field ctrid to be added to local_gcs_regfox_class.
         $table = new xmldb_table('local_gcs_regfox_class');
-        $field = new xmldb_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null, null);
+        $field = new xmldb_field('ctrid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, 0, null);
 
-        // Conditionally launch add field id.
+        // Conditionally launch add field ctrid.
         if (!$dbman->field_exists($table, $field)) {
             $dbman->add_field($table, $field);
         }
@@ -1205,20 +1206,20 @@ function xmldb_local_gcs_upgrade($oldversion = 0) {
     }
 
     // Add new page for class list with roster & transcript.
-	// Add new reports menu folder & student listing.
-	// Add new service function class_get_by_code_and_term.
-	// Add new service function students_get_with_unsigned_enrollment_agreements.
-	// Add new swervice users_get_instructors.
-	// Add Program Completion menu item.
-	// Add Unsigned Enrollment agreements.
-	// Add formatted enrollment agreement services
-	// Add students with scholarships service
+    // Add new reports menu folder & student listing.
+    // Add new service function class_get_by_code_and_term.
+    // Add new service function students_get_with_unsigned_enrollment_agreements.
+    // Add new swervice users_get_instructors.
+    // Add Program Completion menu item.
+    // Add Unsigned Enrollment agreements.
+    // Add formatted enrollment agreement services.
+    // Add students with scholarships service.
     if ($oldversion < 2024040402) {
         // Gcs savepoint reached.
         upgrade_plugin_savepoint(true, 2024040402, 'local', 'gcs');
     }
-	
-	// Add student birthdate
+
+    // Add student birthdate.
     if ($oldversion < 2024041601) {
 
         // Define field birthdate to be added to local_gcs_student.
@@ -1234,8 +1235,550 @@ function xmldb_local_gcs_upgrade($oldversion = 0) {
         upgrade_plugin_savepoint(true, 2024041601, 'local', 'gcs');
     }
 
-    if ($oldversion < 2024041800) {
+    // Restructure scholarship accounting table.
+    if ($oldversion < 2024042600) {
+
+        // Define field scholarship to be dropped from local_gcs_acct_sch_cat.
+        $table = new xmldb_table('local_gcs_acct_sch_cat');
+        $field = new xmldb_field('scholarship');
+
+        // Conditionally launch drop field scholarship.
+        if ($dbman->field_exists($table, $field)) {
+            $dbman->drop_field($table, $field);
+        }
+
+        // Rename field code on table local_gcs_acct_sch_cat to regfoxcode.
+        $table = new xmldb_table('local_gcs_acct_sch_cat');
+        $field = new xmldb_field('code', XMLDB_TYPE_CHAR, '20', null, null, null, null, 'id');
+
+        // Launch rename field regfoxcode.
+        $dbman->rename_field($table, $field, 'regfoxcode');
+
+        // Rename field result on table local_gcs_acct_sch_cat to accountinggroup.
+        $table = new xmldb_table('local_gcs_acct_sch_cat');
+        $field = new xmldb_field('result', XMLDB_TYPE_CHAR, '20', null, null, null, null, 'regfoxcode');
+
+        // Launch rename field accountinggroup.
+        $dbman->rename_field($table, $field, 'accountinggroup');
+
         // Gcs savepoint reached.
-        upgrade_plugin_savepoint(true, 2024041800, 'local', 'gcs');
+        upgrade_plugin_savepoint(true, 2024042600, 'local', 'gcs');
     }
+
+    // Drop scholarhip accounting table, using codes instead.
+    if ($oldversion < 2024042601) {
+
+        // Define table local_gcs_acct_sch_cat to be dropped.
+        $table = new xmldb_table('local_gcs_acct_sch_cat');
+
+        // Conditionally launch drop table for local_gcs_acct_sch_cat.
+        if ($dbman->table_exists($table)) {
+            $dbman->drop_table($table);
+        }
+
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2024042601, 'local', 'gcs');
+    }
+
+    // Add local_gcs_course_get_by_coursecode service.
+    // Add local_gcs_dependents_get service.
+    if ($oldversion < 2024050303) {
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2024050303, 'local', 'gcs');
+    }
+
+    // Increase size of amount fields. Some amounts are greater than 999.99.
+    if ($oldversion < 2024051300) {
+
+        // Changing precision of field cost on table local_gcs_regfox_class to (7, 2).
+        $table = new xmldb_table('local_gcs_regfox_class');
+        $field = new xmldb_field('cost', XMLDB_TYPE_NUMBER, '7, 2', null, XMLDB_NOTNULL, null, '0', 'credittypecode');
+        $dbman->change_field_precision($table, $field);
+
+        // Changing precision of field paid on table local_gcs_regfox_class to (7, 2).
+        $field = new xmldb_field('paid', XMLDB_TYPE_NUMBER, '7, 2', null, XMLDB_NOTNULL, null, '0', 'cost');
+        $dbman->change_field_precision($table, $field);
+
+        // Changing precision of field discount on table local_gcs_regfox_class to (7, 2).
+        $field = new xmldb_field('discount', XMLDB_TYPE_NUMBER, '7, 2', null, XMLDB_NOTNULL, null, '0', 'paid');
+        $dbman->change_field_precision($table, $field);
+
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2024051300, 'local', 'gcs');
+    }
+
+    // Add table to store table record field definitions.
+    if ($oldversion < 2024060600) {
+
+        // Define table local_gcs_table_field_def to be created.
+        $table = new xmldb_table('local_gcs_table_field_def');
+
+        // Adding fields to table local_gcs_table_field_def.
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('tableid', XMLDB_TYPE_CHAR, '50', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('fieldname', XMLDB_TYPE_CHAR, '50', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('dbdatatype', XMLDB_TYPE_CHAR, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('datatype', XMLDB_TYPE_CHAR, '20', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('colhdr', XMLDB_TYPE_CHAR, '100', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('widthval', XMLDB_TYPE_CHAR, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('ishtml', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('tooltip', XMLDB_TYPE_CHAR, '1333', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('islist', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('issort', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('addshow', XMLDB_TYPE_CHAR, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('addisnewline', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('addpopupid', XMLDB_TYPE_CHAR, '50', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('addsellistid', XMLDB_TYPE_CHAR, '50', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('addisrequired', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('updshow', XMLDB_TYPE_CHAR, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('updisnewline', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('updpopupid', XMLDB_TYPE_CHAR, '50', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('updsellistid', XMLDB_TYPE_CHAR, '50', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('updisrequired', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+
+        // Adding keys to table local_gcs_table_field_def.
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+
+        // Conditionally launch create table for local_gcs_regfox_transaction.
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2024060600, 'local', 'gcs');
+    }
+
+    // Add table to store table record field definitions.
+    if ($oldversion < 2024082900) {
+
+        // Classes_taken.
+        // Define table to be added.
+        $table = new xmldb_table('local_gcs_classes_taken');
+
+        // Define field to be added.
+        $field = new xmldb_field('changeddate', XMLDB_TYPE_INTEGER, '10', null, null, null, null, 'seqn');
+        // Conditionally add field.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Define field to be added.
+        $field = new xmldb_field('changedbyuserid', XMLDB_TYPE_INTEGER, '10', null, null, null, null, 'changeddate');
+        // Conditionally add field.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Classes.
+        // Define table to be added.
+        $table = new xmldb_table('local_gcs_classes');
+
+        // Define field to be added.
+        $field = new xmldb_field('extrafee', XMLDB_TYPE_NUMBER, '10, 2', null, XMLDB_NOTNULL, null, null, 'instructor');
+        // Conditionally add field.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Courses.
+        // Define table to be added.
+        $table = new xmldb_table('local_gcs_courses');
+
+        // Define field to be added.
+        $field = new xmldb_field('extrafee', XMLDB_TYPE_NUMBER, '10, 2', null, XMLDB_NOTNULL, null, null, 'defaultinstructor');
+        // Conditionally add field.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2024082900, 'local', 'gcs');
+    }
+
+    // Add studentid field to regfox registrant table and ctrid to regfox class registration.
+    if ($oldversion < 2024083000) {
+
+        // Define field ctrid to be added to local_gcs_regfox_class.
+        $table = new xmldb_table('local_gcs_regfox_class');
+        $field = new xmldb_field('ctrid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, 0, null);
+
+        // Conditionally launch add field ctrid.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2024083000, 'local', 'gcs');
+    }
+    
+    // Support service class_get_by_code_and_term.php
+    if ($oldversion < 2024092402) {
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2024092402, 'local', 'gcs');
+    }
+    
+    // Support changes needed for using the scholarship code throughout the application, registration and accounting process
+    if ($oldversion < 2024102100) {
+        // Define table local_gcs_sch_given to be altered.
+        $table = new xmldb_table('local_gcs_sch_given');
+
+        // Define field category to be changed.
+        $field = new xmldb_field('category', XMLDB_TYPE_CHAR, '10', null, XMLDB_NOTNULL, null, null, 'cadinfoauth');
+
+        // Change field length.
+        $dbman->change_field_precision($table, $field);
+
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2024102100, 'local', 'gcs');
+    }
+
+    // Add order system tables, link to classes taken and enhance the code table.
+    if ($oldversion < 2025020700) {
+
+        // Define table local_gcs_orders to be created.
+        $table = new xmldb_table('local_gcs_orders');
+
+        // Adding fields to table local_gcs_orders.
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('studentid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('orderdate', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('paymentmethod', XMLDB_TYPE_CHAR, '32', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('ordertotal', XMLDB_TYPE_NUMBER, '10, 2', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('comments', XMLDB_TYPE_TEXT, null, null, null, null, null);
+        $table->add_field('tranid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+
+        // Adding keys to table local_gcs_orders.
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+
+        // Adding indexes to table local_gcs_orders.
+        $table->add_index('ix_studorderdate', XMLDB_INDEX_NOTUNIQUE, ['studentid', 'orderdate']);
+
+        // Conditionally launch create table for local_gcs_orders.
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+
+
+        // Define table local_gcs_orderitems to be created.
+        $table = new xmldb_table('local_gcs_orderitems');
+
+        // Adding fields to table local_gcs_orderitems.
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('orderid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('productcode', XMLDB_TYPE_CHAR, '32', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('unitprice', XMLDB_TYPE_NUMBER, '10, 2', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('qty', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('qtyprice', XMLDB_TYPE_NUMBER, '10, 2', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('comments', XMLDB_TYPE_TEXT, null, null, null, null, null);
+
+        // Adding keys to table local_gcs_orderitems.
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+
+        // Adding indexes to table local_gcs_orderitems.
+        $table->add_index('ix_orderid', XMLDB_INDEX_NOTUNIQUE, ['orderid']);
+
+        // Conditionally launch create table for local_gcs_orderitems.
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2025020700, 'local', 'gcs');
+    }
+
+    // Add order system tables, link to classes taken and enhance the code table.
+    if ($oldversion < 2025020701) {
+
+        // Define table local_gcs_classes_taken to be modified.
+        $table = new xmldb_table('local_gcs_classes_taken');
+
+        // Conditionally add fields to table
+        $field = new xmldb_field('orderid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null, 'regfoxcode');
+        $field->setDefault(0);
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+
+        // Define table local_gcs_codes to be modified.
+        $table = new xmldb_table('local_gcs_codes');
+
+        // Conditionally add fields to table
+        $field = new xmldb_field('groupcode', XMLDB_TYPE_CHAR, '32', null, XMLDB_NOTNULL, null, null, null);
+        $field->setDefault('');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Conditionally add fields to table
+        $field = new xmldb_field('extrainfo', XMLDB_TYPE_CHAR, '1000', null, XMLDB_NOTNULL, null, null, null);
+        $field->setDefault('');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Conditionally add fields to table
+        $field = new xmldb_field('inactive', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, null, null);
+        $field->setDefault(0);
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2025020701, 'local', 'gcs');
+    }
+    
+    // Add appkey so we can tell on a registrant record whether it was for class registration or product order.
+    if ($oldversion < 2025021200) {
+
+        // Define field appkey to be added to local_gcs_regfox_transaction.
+        $table = new xmldb_table('local_gcs_regfox_transaction');
+        $field = new xmldb_field('appkey', XMLDB_TYPE_CHAR, '32', null, null, null, null, 'webhookid');
+
+        // Conditionally launch add field appkey.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2025021200, 'local', 'gcs');
+    }
+    
+    // Create product order table for RegFox webhook processing.
+    if ($oldversion < 2025021201) {
+
+        // Define table local_gcs_regfox_product to be created.
+        $table = new xmldb_table('local_gcs_regfox_product');
+
+        // Adding fields to table local_gcs_regfox_product.
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('regid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('productcode', XMLDB_TYPE_CHAR, '32', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('unitcost', XMLDB_TYPE_NUMBER, '7, 2', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('qty', XMLDB_TYPE_INTEGER, '4', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('qtyprice', XMLDB_TYPE_NUMBER, '7, 2', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('processedtime', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('itemid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+
+        // Adding keys to table local_gcs_regfox_product.
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+
+        // Conditionally launch create table for local_gcs_regfox_product.
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2025021201, 'local', 'gcs');
+    }
+	
+	// Add order description (from form name).
+    if ($oldversion < 2025021400) {
+
+        // Define field description to be added to local_gcs_orders.
+        $table = new xmldb_table('local_gcs_orders');
+        $field = new xmldb_field('description', XMLDB_TYPE_CHAR, '128', null, XMLDB_NOTNULL, null, null, 'ordertotal');
+
+        // Conditionally launch add field description.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Changing precision of field formname on table local_gcs_regfox_transaction to (128).
+        $table = new xmldb_table('local_gcs_regfox_transaction');
+        $field = new xmldb_field('formname', XMLDB_TYPE_CHAR, '128', null, null, null, null, 'paymethod');
+
+        // Launch change of precision for field formname.
+        $dbman->change_field_precision($table, $field);
+
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2025021400, 'local', 'gcs');
+    }
+    
+    // Rename orderid to orderitemid and support web services for orders
+    if ($oldversion < 2025021800) {
+        // Define table
+        $table = new xmldb_table('local_gcs_classes_taken');
+
+        // Rename field orderid on table local_gcs_classes_taken to orderitemid.
+        $field = new xmldb_field('orderid', XMLDB_TYPE_INTEGER, '10', null, null, null, null, 'regfoxcode');
+        $dbman->rename_field($table, $field, 'orderitemid');
+
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2025021800, 'local', 'gcs');
+    }
+
+    // Rename Fields
+    if ($oldversion < 2025032101) {
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2025032100, 'local', 'gcs');
+    }
+    if ($oldversion < 2025042112) {
+
+        // Rename field unitprice on table local_gcs_regfox_product to NEWNAMEGOESHERE.
+        $table = new xmldb_table('local_gcs_regfox_product');
+        $field = new xmldb_field('unitcost', XMLDB_TYPE_NUMBER, '7, 2', null, XMLDB_NOTNULL, null, '0', 'productcode');
+
+        // Launch rename field unitprice.
+        if ($dbman->field_exists($table, $field)) {
+			$dbman->rename_field($table, $field, 'unitprice');
+		}
+
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2025042112, 'local', 'gcs');
+    }
+	
+	// Add preferredfirstname and birthdate to local_gcs_regfox_registrant
+    if ($oldversion < 2025042400) {
+
+        // Define fields to be added to local_gcs_regfox_registrant.
+        $table = new xmldb_table('local_gcs_regfox_registrant');
+        $field = new xmldb_field('preferredfirstname', XMLDB_TYPE_CHAR, '30', null, XMLDB_NOTNULL, null, null, 'lastname');
+
+        // Conditionally launch add field.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+		$field = new xmldb_field('birthdate', XMLDB_TYPE_INTEGER, '10', null, null, null, null, 'preferredfirstname');
+
+        // Conditionally launch add field.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2025042400, 'local', 'gcs');
+    }
+
+	// Add address fields to regfox_registrant table.
+    if ($oldversion < 2025043000) {
+
+        // Define field country to be added to local_gcs_regfox_registrant.
+        $table = new xmldb_table('local_gcs_regfox_registrant');
+        $field = new xmldb_field('country', XMLDB_TYPE_CHAR, '25', null, null, null, null, 'studentid');
+
+        // Conditionally launch add field country.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+		
+        // Define field address1 to be added to local_gcs_regfox_registrant.
+        $field = new xmldb_field('address1', XMLDB_TYPE_CHAR, '40', null, null, null, null, 'country');
+
+        // Conditionally launch add field address1.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Define field address2 to be added to local_gcs_regfox_registrant.
+        $field = new xmldb_field('address2', XMLDB_TYPE_CHAR, '40', null, null, null, null, 'address1');
+
+        // Conditionally launch add field address2.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Define field city to be added to local_gcs_regfox_registrant.
+        $field = new xmldb_field('city', XMLDB_TYPE_CHAR, '40', null, null, null, null, 'address2');
+
+        // Conditionally launch add field city.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Define field stateprovince to be added to local_gcs_regfox_registrant.
+        $field = new xmldb_field('stateprovince', XMLDB_TYPE_CHAR, '50', null, null, null, null, 'city');
+
+        // Conditionally launch add field stateprovince.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Define field zip to be added to local_gcs_regfox_registrant.
+        $field = new xmldb_field('zip', XMLDB_TYPE_CHAR, '10', null, null, null, null, 'stateprovince');
+
+        // Conditionally launch add field zip.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2025043000, 'local', 'gcs');
+    }
+    
+    // Add new generate passphrase function
+    // if ($oldversion < 2025050102) {
+        // // Gcs savepoint reached.
+        // upgrade_plugin_savepoint(true, 2025050102, 'local', 'gcs');
+    // }
+    
+    // Add create users function
+    // if ($oldversion < 2025050203) {
+        // // Gcs savepoint reached.
+        // upgrade_plugin_savepoint(true, 2025050203, 'local', 'gcs');
+    // }
+	
+	// Add statuscode field to class table.
+    if ($oldversion < 2025051500) {
+
+        // Define field statuscode to be added to local_gcs_classes
+        $table = new xmldb_table('local_gcs_classes');
+        $field = new xmldb_field('statuscode', XMLDB_TYPE_CHAR, '10', null, null, null, null, 'coursecode');
+
+        // Conditionally launch add field country.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2025051500, 'local', 'gcs');
+    }
+    
+    // Add local_gcs_classes_taken_get_currently_enrolled web service
+    // if ($oldversion < 2025051700) {
+        // // Gcs savepoint reached.
+        // upgrade_plugin_savepoint(true, 2025051700, 'local', 'gcs');
+    // }
+    
+    // Add local_gcs_classes_taken_get_by_term web service
+    if ($oldversion < 2025052004) {
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2025052004, 'local', 'gcs');
+    }
+	
+    // Rename the userid field. The mergeusers plugin cleverly recognizes it as a moodle userid field and zots it hiding the dropped one from our triggered merge.
+	if ($oldversion < 2025052901) {
+        $table = new xmldb_table('local_gcs_student');
+        $field = new xmldb_field('userid', XMLDB_TYPE_INTEGER, '10', null, null, null, null, 'idnumber');
+        $newfield = new xmldb_field('mdluserid', XMLDB_TYPE_INTEGER, '10', null, null, null, null, 'idnumber');
+
+        // Rename userid to mdluserid if conditions are met
+        if ($dbman->table_exists($table) && $dbman->field_exists($table, $field) && !$dbman->field_exists($table, $newfield)) {
+            error_log('Renaming local_gcs_student.userid to mdluserid');
+            $dbman->rename_field($table, $field, $newfield->getName());
+        } else {
+            error_log('Rename skipped: Table or field conditions not met');
+        }
+		
+		// Update fieldname in local_gcs_table_field_def
+        try {
+            $DB->execute(
+                'UPDATE {local_gcs_table_field_def} SET fieldname = :newname WHERE fieldname = :oldname',
+                ['newname' => 'mdluserid', 'oldname' => 'userid']
+            );
+            error_log('Updated fieldname from userid to mdluserid in local_gcs_table_field_def');
+        } catch (dml_exception $e) {
+            error_log('Failed to update local_gcs_table_field_def: ' . $e->getMessage());
+        }
+		
+        upgrade_plugin_savepoint(true, 2025052901, 'local', 'gcs');
+    }	
+    
+    // Add setting for RegFox webhook signing secret.
+    if ($oldversion < 2025060200) {
+        // Gcs savepoint reached.
+        upgrade_plugin_savepoint(true, 2025060200, 'local', 'gcs');
+    }
+	return true;
 }

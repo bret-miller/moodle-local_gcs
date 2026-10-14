@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -46,35 +47,33 @@ function local_gcs_extend_navigation(global_navigation $nav) {
         'term_dates',
         'sch_available',
         'sch_given',
+        'orders',
         'codes',
-        'acct_sch_cat',
         'regfox_webhook',
-        'transcript',
         ];
     $reportsmenu = [
         'classes_roster',
         'program_req_completed',
         'student_list',
-		'enrollment_agreements_unsigned',
+        'enrollment_agreements_unsigned',
         ];
     $systemcontext = context_system::instance();
-    //$navtree = $nav->find('home', global_navigation::TYPE_SETTING);
     $navtree = $nav;
     if ($nav) {
-		$navurl = new moodle_url("/local/gcs/menu.php");
-		$navtype = global_navigation::TYPE_CUSTOM;
+        $navurl = new moodle_url("/local/gcs/menu.php");
+        $navtype = global_navigation::TYPE_CUSTOM;
         if (has_capability('local/gcs:administrator', $systemcontext)) {
             $foldername = get_config('local_gcs', 'menuadmin');
             $navfld = $navtree->add($foldername, $navurl, $navtype, null, 'gcspm');
-			$navfld->set_force_into_more_menu(true);
-			$navurl = null;
-			$navtype = global_navigation::TYPE_CATEGORY;
+            $navfld->set_force_into_more_menu(true);
+            $navurl = null;
+            $navtype = global_navigation::TYPE_CATEGORY;
             foreach ($adminmenu as $menuitem) {
                 $name = get_string("menu$menuitem", 'local_gcs');
                 $url = new moodle_url("/local/gcs/$menuitem.php");
                 $navfld->add($name, $url, global_navigation::NODETYPE_LEAF);
             }
-			$navtree = $navfld;
+            $navtree = $navfld;
             $foldername = get_config('local_gcs', 'menureports');
             $navfld = $navtree->add($foldername, null, global_navigation::TYPE_CATEGORY, null, 'gcsrpt');
             foreach ($reportsmenu as $menuitem) {
@@ -85,9 +84,9 @@ function local_gcs_extend_navigation(global_navigation $nav) {
         }
         $foldername = get_config('local_gcs', 'menustudent');
         $navfld = $navtree->add($foldername, $navurl, $navtype, null, 'gcsstu');
-		if ($navurl) {
-			$navfld->set_force_into_more_menu(true);
-		}
+        if ($navurl) {
+            $navfld->set_force_into_more_menu(true);
+        }
         foreach ($studmenu as $menuitem) {
             $name = get_string("menu$menuitem", 'local_gcs');
             $url = new moodle_url("/local/gcs/$menuitem.php");

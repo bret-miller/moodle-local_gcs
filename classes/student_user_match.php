@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -47,27 +48,20 @@ class student_user_match {
      * @param none
      */
     public function match() {
-		global $DB;
-		$students = data::get_students_with_no_user();
-		$this->logthis('Found '.count($students).' students without user account.');
-		foreach ($students as $student) {
-			$users = $DB->get_records_list('user','idnumber',[$student->idnumber]);
-			if (count($users) == 1) {
-				$user = array_pop($users);
-				$f = fopen(__DIR__ . "/debug-bret.log", "w");
-				fwrite($f, print_r($student, true));
-				fwrite($f, "------------------------------------------------------------------------------------------\n");
-				fwrite($f, print_r($user, true));
-				fclose($f);
-				$this->logthis('user: '.print_r($user,true));
-				$this->logthis('student: '.print_r($student,true));
-				$student->userid = $user->id;
-				data::update_students($student);
-				$this->logthis('Matched student '.$student->legalfirstname.' id '.$student->id.' to user id '.$user->id);
-			} else {
-				$this->logthis('Unable to match student '.$student->legalfirstname.' id '.$student->id.' to user.');
-			}
-		}
+        global $DB;
+        $students = data::get_students_with_no_user();
+        $this->logthis('Found '.count($students).' students without user account.');
+        foreach ($students as $student) {
+            $users = $DB->get_records_list('user', 'idnumber', [$student->idnumber]);
+            if (count($users) == 1) {
+                $user = array_pop($users);
+                $student->userid = $user->id;
+                data::update_students($student);
+                $this->logthis('Matched student '.$student->legalfirstname.' id '.$student->id.' to user id '.$user->id);
+            } else {
+                $this->logthis('Unable to match student '.$student->legalfirstname.' id '.$student->id.' to user.');
+            }
+        }
         $log = $this->logrecs;
         $this->logrecs = PHP_EOL;
         return $log;

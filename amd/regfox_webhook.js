@@ -1,11 +1,12 @@
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -27,6 +28,7 @@ var local_gcs_matched_students;
 var local_gcs_processing_registrant;
 var local_gcs_processing_registrant_el;
 var local_gcs_ajax = false;
+var local_gcs_fn_got_pot_matches;
 
 /**
  * Get and display the count of unprocessed webhooks and registrants.
@@ -74,7 +76,7 @@ async function local_gcs_get_unprocessed_webhooks() {
  *
  * @param none
  */
-async function local_gcs_trigger_processing() {
+async function local_gcs_process_webhooks() {
     document.getElementById('gcsprocessbutton').innerText='Processing...';
     local_gcs_ajax.queue('local_gcs_regfox_process_webhooks', []);
     var r = await local_gcs_ajax.process();
@@ -120,11 +122,12 @@ async function local_gcs_process_registrant(el) {
     // We couldn't process the registrant, see if we can prompt the user to match with a student.
     rfreg = result.registrant;
     local_gcs_processing_registrant = rfreg;
+	local_gcs_fn_got_pot_matches = local_gcs_got_potential_matches;
     if (!rfreg.studentid) {
         var fn = rfreg.firstname.substring(0,1);
         var ln = rfreg.lastname.substring(0,1);
         // Get potential matches based on first and last initial.
-        local_gcs_ajax.call('local_gcs_students_get_by_name', {'firstname':fn, 'lastname':ln}, local_gcs_got_potential_matches);
+        local_gcs_ajax.call('local_gcs_students_get_by_name', {'firstname':fn, 'lastname':ln}, local_gcs_fn_got_pot_matches);
     }
     return;
 
@@ -149,8 +152,14 @@ function local_gcs_got_potential_matches(matches) {
         }
         html += '<option value="act">Show all active students</option>' + "\n";
         html += '<option value="all">Show all students</option>' + "\n";
+        html += '<option value="add">Add a new student</option>' + "\n";
         html += "</select></dialog>";
-        document.getElementsByTagName('body')[0].innerHTML += html;
+		var dlg = document.getElementById('local_gcs_match_dialog');
+		if (dlg) {
+			dlg.outerHTML = html;
+		} else {
+			document.getElementsByTagName('body')[0].innerHTML += html;
+		}
         document.getElementById('local_gcs_match_dialog').showModal();
     }
 }
@@ -173,7 +182,9 @@ async function local_gcs_match_selected(el) {
     } 
     if ((studentid == 'act') || (studentid == 'all')) {
         local_gcs_ajax.call('local_gcs_students_get_all',
-            {'onlyactive' : onlyactive}, local_gcs_got_potential_matches);
+            {'onlyactive' : onlyactive}, local_gcs_fn_got_pot_matches);
+    } else if (studentid == 'add') {
+		local_gcs_add_student_dialog();
     } else if (studentid == '') {
         // Nothing selected, so do nothing.
     } else {
@@ -185,10 +196,10 @@ async function local_gcs_match_selected(el) {
         } else {
             student.regfoxemails += ',' + local_gcs_processing_registrant.email;
         }
-        local_gcs_ajax_queue('local_gcs_students_update', {'rec' : student});
+        local_gcs_ajax.queue('local_gcs_students_update', {'rec' : student});
         var r = await local_gcs_ajax.process();
         // Add the student record id to the registrant record.
-        local_gcs_ajax_queue('local_gcs_regfox_registrant_update', {'rec' : local_gcs_processing_registrant});
+        local_gcs_ajax.queue('local_gcs_regfox_registrant_update', {'rec' : local_gcs_processing_registrant});
         var r = await local_gcs_ajax.process();
         // Attempt to process again.
         local_gcs_process_registrant(local_gcs_processing_registrant_el);
@@ -196,20 +207,136 @@ async function local_gcs_match_selected(el) {
 }
 
 function local_gcs_process_registrants() {
-    local_gcs_ajax_call('local_gcs_regfox_process_registrants',[],local_gcs_process_registrants_callback);
+    local_gcs_ajax.call('local_gcs_regfox_process_registrants',[],local_gcs_process_registrants_callback);
 }
 
-function local_gcs_process_registrants_callback(resp) {
-    r = JSON.parse(resp);
-    if (r[0].error) {
-        err = '<p>' + r[0].exception.message + '</p><pre>' + r[0].exception.backtrace + '</pre>';
-        document.getElementsByClassName('response')[0].innerHTML = err;
-    } else {
-        var result = r[0]['data'][0];
-        var log = result.log;
-        document.getElementsByClassName('response')[0].innerHTML = '<pre>'+log+"</pre>\n";
-        local_gcs_get_unprocessed_webhooks();
-    }
+function local_gcs_process_registrants_callback(data) {
+	var result = data[0];
+	var log = result.log;
+	document.getElementsByClassName('response')[0].innerHTML = '<pre>'+log+"</pre>\n";
+	local_gcs_get_unprocessed_webhooks();
+}
+
+async function local_gcs_add_student_dialog() {
+	var reg = local_gcs_processing_registrant;
+	var defusername = (reg.preferredfirstname + '.' + reg.lastname).toLowerCase();
+    local_gcs_ajax.queue('local_gcs_generate_passphrase', {});
+    var r = await local_gcs_ajax.process();
+    var defpass = r[0]['data'][0];
+	if (!reg.address2) { reg.address2=''; }
+	var date = new Date(reg.birthdate*1000);
+	var bd = `${('0' + (date.getMonth() + 1)).slice(-2)}/${('0' + date.getDate()).slice(-2)}/${date.getFullYear()}`;	
+	var html = '<dialog id="newstudent" class="gcsdialog">' + "\n";
+	html += '<div class="field"><label>Preferred First Name</label><input type="text" id="preferredfirstname" name="preferredfirstname" value="' + reg.preferredfirstname + '" /></div>' + "\n";
+	html += '<div class="field"><label>Legal First Name</label><input type="text" id="firstname" name="firstname" value="' + reg.firstname + '" /></div>' + "\n";
+	html += '<div class="field"><label>Legal Lasst Name</label><input type="text" id="lastname" name="lastname" value="' + reg.lastname + '" /></div>' + "\n";
+	html += '<div class="field long"><label>Email</label><input type="text" id="email" name="email" value="' + reg.email + '" /></div>' + "\n";
+	html += '<div class="field long"><label>Address</label><input type="text" id="address" name="address" value="' + reg.address1 + '" /></div>' + "\n";
+	html += '<div class="field long"><label>Address 2</label><input type="text" id="address2" name="address2" value="' + reg.address2 + '" /></div>' + "\n";
+	html += '<div class="field"><label>City</label><input type="text" id="city" name="city" value="' + reg.city + '" /></div>' + "\n";
+	html += '<div class="field short"><label>State</label><input type="text" id="state" name="state" value="' + reg.stateprovince + '" /></div>' + "\n";
+	html += '<div class="field short"><label>Zip/postal code</label><input type="text" id="zip" name="zip" value="' + reg.zip + '" /></div>' + "\n";
+	html += '<div class="field"><label>Country</label><input type="text" id="country" name="country" value="' + reg.country + '" /></div>' + "\n";
+	html += '<div class="field"><label>Birthdate</label><input type="text" id="birthdate" name="birthdate" value="' + bd + '" /></div>' + "\n";
+	html += '<div class="field"><label>Username</label><input type="text" id="username" name="username" value="' + defusername + '" /></div>' + "\n";
+	html += '<div class="field long"><label>Initial Password</label><input type="text" id="password" name="password" value="' + defpass + '" /></div>' + "\n";
+	html += '<div class="field submit"><input type="button" id="addstudent" name="addstudent" value="Add Student" onclick="local_gcs_add_student_process()"/></div>' + "\n";
+	html += '<div class="field submit"><input type="button" id="closeaddstudent" name="closeaddstudent" value="Cancel" onclick="document.getElementById(\'newstudent\').close();"/></div>' + "\n";
+	html += '</dialog>' + "\n";
+	var dlg = document.getElementById('newstudent');
+	if (dlg) {
+		dlg.outerHTML = html;
+	} else {
+		document.getElementsByTagName('body')[0].innerHTML += html;
+	}
+	document.getElementById('newstudent').showModal();
+}
+
+async function local_gcs_add_student_process() {
+	// Close the dialog.
+	document.getElementById('newstudent').close();
+
+	// Get form field values.
+	var preferredfirstname = document.getElementById('preferredfirstname').value;
+	var firstname = document.getElementById('firstname').value;
+	var lastname = document.getElementById('lastname').value;
+	var email = document.getElementById('email').value;
+	var address = document.getElementById('address').value;
+	var address2 = document.getElementById('address2').value;
+	var city = document.getElementById('city').value;
+	var state = document.getElementById('state').value;
+	var zip = document.getElementById('zip').value;
+	var country = document.getElementById('country').value;
+	var birthdate = Math.floor(new Date(document.getElementById('birthdate').value).getTime() / 1000);
+	var username = document.getElementById('username').value;
+	var password = document.getElementById('password').value;
+	
+	// Add user.
+	var u = [ {
+		username: username,
+		auth: 'manual',
+		password: password,
+		firstname: preferredfirstname,
+		lastname: lastname,
+		email: email,
+		maildisplay: 0, // Hidden.
+		city: city,
+		country: country,
+		idnumber: '',
+		address: address,
+		mailformat: 1, // Html.
+	} ];
+    local_gcs_ajax.queue('local_gcs_users_create', {users: u});
+    var r = await local_gcs_ajax.process();
+    var users = r[0]['data'];
+	var userid = null;
+	for (x=0; x<users.length; x++) {
+		userid = users[x].id;
+	    document.getElementsByClassName('response')[0].innerHTML += '<pre>Added '+users[x].username+", id="+ users[x].id +"</pre>\n";
+	}
+	
+	// Add student record.
+	var stu = {
+		id: 0,
+		legallastname: lastname,
+		legalfirstname: firstname,
+		legalmiddlename: '',
+		preferredfirstname: preferredfirstname,
+		programcode: '',
+		acceptancedate: null,
+		statuscode: 'ACT',
+		exitdate: null,
+		idnumber: '',
+		userid: userid,
+		address: address,
+		address2: address2,
+		city: city,
+		stateprovince: state,
+		zip: zip,
+		country: country,
+		birthdate: birthdate,
+		birthplace: '',
+		ssn: '',
+		citizenship: '',
+		alienregnumber: '',
+		visatype: '',
+		isveteran: 0,
+		isgraduated: 0,
+		ethniccode: '',
+		donotemail: 0,
+		scholarshipeligible: '',
+		regfoxemails: email,
+	}
+    local_gcs_ajax.queue('local_gcs_students_insert', {rec: stu});
+    var r = await local_gcs_ajax.process();
+    var student = r[0]['data'];
+    document.getElementsByClassName('response')[0].innerHTML += '<pre>Added student id='+ student.id +"</pre>\n";
+    local_gcs_processing_registrant.studentid = parseInt(student.id);
+	// Add the student record id to the registrant record.
+	local_gcs_ajax.queue('local_gcs_regfox_registrant_update', {'rec' : local_gcs_processing_registrant});
+	var r = await local_gcs_ajax.process();
+	// Attempt to process again.
+	local_gcs_process_registrant(local_gcs_processing_registrant_el);
 }
 
 setTimeout('local_gcs_get_unprocessed_webhooks()',100);

@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -25,8 +26,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_gcs';       // To check on upgrade, that module sits in correct place.
-$plugin->version   = 2024041800;        // The current module version (Date: YYYYMMDDXX).
+$plugin->version   = 2026101305;        // The current module version (Date: YYYYMMDDXX).
 $plugin->requires  = 2022112803;        // Requires Moodle version 4.1.
-$plugin->release   = '0.3.0+';
+$plugin->release   = '0.5.0';
 $plugin->maturity  = MATURITY_BETA;     // One of: ALPHA, BETA, RC, STABLE.
 $plugin->cron      = 0;

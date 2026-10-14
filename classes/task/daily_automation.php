@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -23,8 +24,6 @@
  */
 
 namespace local_gcs\task;
-
-defined('MOODLE_INTERNAL') || die();
 
 class daily_automation extends \core\task\scheduled_task {
     /** @var string log records to write to debug log */
@@ -43,11 +42,15 @@ class daily_automation extends \core\task\scheduled_task {
     public function execute() {
         $this->logrecs = '';
         mtrace('local_gcs: daily automation started');
-        
+
         // Handle automatic course enrollments for students added to or removed from a class.
         $enrollment = new \local_gcs\enrollment();
         $this->logrecs .= $enrollment->verify_enrollments();
-        
+		
+		// Make sure all registrants get matched to students.
+		$rfprocessor = new \local_gcs\regfox_processor();
+		$rfprocessor->alert_unprocessed_registrants();
+
         return $this->logrecs;
     }
 }

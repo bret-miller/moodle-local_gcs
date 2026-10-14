@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -46,7 +47,7 @@ class code_insert extends \external_api {
      * @return external_function_parameters
      */
     public static function execute_parameters() {
-		$def = new coderecord();
+        $def = new coderecord();
         return new external_function_parameters([
             'rec' => new external_single_structure($def->recdef, 'code record without ID', VALUE_REQUIRED),
         ]);
@@ -56,16 +57,14 @@ class code_insert extends \external_api {
      * @return nothing
      */
     public static function execute_returns() {
-		$def = new coderecord();
+        $def = new coderecord();
         new external_single_structure($def->recdef);
     }
     /**
      * Insert a code record
-     * @param object $coderec code record
+     * @param object/array $coderec code record
      */
-    public static function execute($coderec) {
-        $rec = (object) $coderec;
-        $code = \local_gcs\data::insert_code($rec);
-        return $code;
+    public static function execute($rec) {
+        return \local_gcs\data::insert_code($rec);
     }
 }

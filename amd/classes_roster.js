@@ -1,11 +1,12 @@
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -62,10 +63,11 @@ function local_gcs_got_terms_and_codes() {
     var gotcur = false;
     var opts = '';
     for ( x=0; x<terms.length; x++) {
+
         var termname = local_gcs_term_codes.filter( obj => obj.code === terms[x].termcode )[0].description;
         opts += '<option value="' + terms[x].termyear + terms[x].termcode + '"';
         if (!gotcur && (x < terms.length+1)) {
-            if (now > terms[x].registrationstart) {
+            if (now > (terms[x].registrationstart * 1000)) {
                 opts += 'selected="selected"';
                 gotcur = true;
             }
@@ -92,17 +94,18 @@ function local_gcs_get_roster(sel) {
 
 function local_gcs_got_roster(roster) {
     var eol = "\n";
-    var classname = '';
+    var brkclassname = '';
     var rpt = '<table><thead><tr><th class="name">Student name</th><th>Taken for</th><th>Class status</th><th>Grade</th></tr></thead>' + eol;
     rpt +='<tbody>'+eol;
     for (x=0; x<roster.length; x++) {
         if (roster[x].studentid) {
-            if (roster[x].title != classname) {
-                rpt += '<tr class="class"><td colspan="4"><span><span class="classname">' + roster[x].coursecode + ' - ' + roster[x].title + '</span>' + eol;
+			let classname = roster[x].coursecode + ' - ' + roster[x].title;
+            if (brkclassname != classname) {
+                rpt += '<tr class="class"><td colspan="4"><span><span class="classname">' + classname + '</span>' + eol;
                 rpt += '<span class="info">';
                 rpt += '<span class="hours">' + roster[x].coursehours + ' hours</span>' + eol;
                 rpt += '<span class="prof">' + roster[x].instructorname + '</span></span></span>' + eol;
-                classname = roster[x].title;
+                brkclassname = classname;
             }
             rpt += '<tr><td class="name">' + roster[x].legalfirstname + ' ' + roster[x].legallastname + '</td>';
             rpt += '<td>' + roster[x].credittype + '</td>';

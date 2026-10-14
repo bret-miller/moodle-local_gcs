@@ -64,9 +64,11 @@ class users_get_all extends \external_api {
      */
     public static function execute() {
         global $DB;
+        // SQL to get ACTIVE users.
         $sql = "
 select u.id, u.username, u.idnumber, u.firstname, u.middlename, u.lastname, u.alternatename, u.email, u.suspended
 from mdl_user u
+where suspended=0 and deleted=0
 ";
         $list = $DB->get_records_sql(
             $sql,

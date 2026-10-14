@@ -1,12 +1,13 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of GCS Program Management - A Plugin for 
+// Moodle Learning Management System.
 //
-// Moodle is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
+// GCS Program Management is free software: you can redistribute it and/or
+// modify it under the terms of the GNU General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// GCS Program Management is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -49,7 +50,7 @@ class class_get_by_code_and_term extends \external_api {
         return new external_function_parameters([
             'coursecode' => new external_value(PARAM_TEXT, VALUE_REQUIRED),
             'termyear' => new external_value(PARAM_INT, VALUE_REQUIRED),
-            'termcode ' => new external_value(PARAM_INT, VALUE_REQUIRED),
+            'termcode' => new external_value(PARAM_INT, VALUE_REQUIRED),
         ]);
     }
     /**
@@ -57,7 +58,7 @@ class class_get_by_code_and_term extends \external_api {
      * @return external_external_single_structure
      */
     public static function execute_returns() {
-		$def = new classrecord();
+        $def = new classrecord();
         new external_single_structure($def->recdef);
     }
     /**
@@ -65,8 +66,7 @@ class class_get_by_code_and_term extends \external_api {
      * @param  int  $id  id of class to get
      * @return object class record
      */
-    public static function execute($coursecode,$termyear,$termcode) {
-        $class = \local_gcs\data::get_class_by_code_and_term($coursecode,$termyear,$termcode);
-        return $class;
+    public static function execute($coursecode, $termyear, $termcode) {
+        return \local_gcs\data::get_class_by_code_and_term($coursecode, $termyear, $termcode);
     }
 }
