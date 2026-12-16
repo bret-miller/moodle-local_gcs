@@ -258,7 +258,7 @@ class regfox_processor {
 							statuscode => 'ACT',
 							exitdate => null,
 							idnumber => '',
-							userid => $userid,
+							mdluserid => $userid,
 							address => $rfreg->address,
 							address2 => $rfreg->address2,
 							city => $rfreg->city,
@@ -451,8 +451,8 @@ class regfox_processor {
 		fclose($f);
 		// */
 							$ctr->save();
-							if ($stu->userid) {
-								enrollment::enroll_user($stu->userid, $ctr->coursecode);
+							if ($stu->mdluserid) {
+								enrollment::enroll_user($stu->mdluserid, $ctr->coursecode);
 							}
 							if ($calcschstupaid != $ctr->studentpaid || ($schcat != '' && $ctr->regfoxcode != '' && strtoupper($schcat) != strtoupper($ctr->regfoxcode))) {
 								// Student didn't pay expected amount or they used a different regfox code than their scholarship?

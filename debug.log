@@ -19,7 +19,7 @@ Array
     [REQUEST_METHOD] => POST
     [SERVER_PROTOCOL] => HTTP/2.0
     [GATEWAY_INTERFACE] => CGI/1.1
-    [REMOTE_PORT] => 56738
+    [REMOTE_PORT] => 30474
     [SCRIPT_FILENAME] => /home/gcswww/learn.gcs.edu/local/gcs/regfox_webhook.php
     [SERVER_ADMIN] => support@gcs.edu
     [CONTEXT_DOCUMENT_ROOT] => /home/gcswww/learn.gcs.edu
@@ -30,23 +30,23 @@ Array
     [SERVER_PORT] => 443
     [SERVER_ADDR] => 173.230.128.172
     [SERVER_NAME] => learn.gcs.edu
-    [SERVER_SOFTWARE] => Apache/2.4.69 (Ubuntu)
-    [SERVER_SIGNATURE] => <address>Apache/2.4.69 (Ubuntu) Server at learn.gcs.edu Port 443</address>
+    [SERVER_SOFTWARE] => Apache/2.4.71 (Ubuntu)
+    [SERVER_SIGNATURE] => <address>Apache/2.4.71 (Ubuntu) Server at learn.gcs.edu Port 443</address>
 
     [PATH] => /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin
     [HTTP_HOST] => learn.gcs.edu
     [HTTP_ACCEPT_ENCODING] => gzip
-    [CONTENT_LENGTH] => 3503
-    [HTTP_X_WEBCONNEX_INTEGRATION_ID] => 37558
+    [CONTENT_LENGTH] => 2999
     [CONTENT_TYPE] => application/json
     [HTTP_USER_AGENT] => Webconnex-Divvy
-    [HTTP_X_WEBCONNEX_SIGNATURE] => 1664cd07b0f389d28762775bc6a09d5da4ed5e92012e3b1a3b554ff47d174c74
-    [HTTP_X_WEBCONNEX_DELIVERY] => 72e8099e9ce5415abb99c1b6635c1f7d
+    [HTTP_X_WEBCONNEX_SIGNATURE] => 37c997ad54230e4ee6f762ca3f868190ddb39d49359ffc08ff07878e85decbce
+    [HTTP_X_WEBCONNEX_DELIVERY] => 30a9a6bc68334a48bdda9d2b2df47ef0
     [HTTP_X_WEBCONNEX_EVENT] => registration
+    [HTTP_X_WEBCONNEX_INTEGRATION_ID] => 37558
     [proxy-nokeepalive] => 1
     [SSL_TLS_SNI] => learn.gcs.edu
     [HTTPS] => on
-    [H2_STREAM_TAG] => 68559-7534-1
+    [H2_STREAM_TAG] => 118396-1375-1
     [H2_STREAM_ID] => 1
     [H2_PUSHED_ON] => 
     [H2_PUSHED] => 
@@ -57,73 +57,73 @@ Array
     [SCRIPT_URL] => /local/gcs/regfox_webhook.php
     [FCGI_ROLE] => RESPONDER
     [PHP_SELF] => /local/gcs/regfox_webhook.php
-    [REQUEST_TIME_FLOAT] => 1791412636.2484
-    [REQUEST_TIME] => 1791412636
+    [REQUEST_TIME_FLOAT] => 1794862626.172
+    [REQUEST_TIME] => 1794862626
 )
 
 
 
 POST data:
-{"eventId":82041661,"eventType":"registration","accountId":24840,"formId":368668,"customerId":68083378,"data":{"id":"01M4C86Y2GSJC2ZM1XJ","lookupId":82041661,"customerId":68083378,"billing":{"address":{"city":"London","country":"US","postalCode":"40741","state":"KY","street1":"2046 Sinking Creek Rd"},"card":{"cardNumber":"VISA-6131","expMonth":1,"expYear":2029},"check":{},"email":"gina.caldwell@cornerstoneky.com","phone":"+18593517987","name":{"first":"Gina","last":"Caldwell"},"paymentMethod":"APPLE_PAY"},"transactionId":101310577,"transactionReference":"e28fe2152d2041c09b1d820a99249bb5","orderStatus":"completed","orderNumber":"GCSTRANSCRIPTGW9000W","registrants":[{"id":"01M4C86Y305SAR67NHZ","lookupId":93048349,"data":[{"key":"transcriptFor","label":"Transcript For:","options":[{"amount":"0","discount":"0","key":"au","label":"Ambassador College / University","type":"multipleChoiceOption","value":true}],"type":"multipleChoice","value":"au"},{"key":"registrationOptions","label":"Delivery Options","options":[{"amount":"25","discount":"0","key":"option1","label":"Digital Delivery","price":"15","type":"regOption","value":true}],"type":"regOptions","value":"option1"},{"amount":"0","discount":"0","key":"add100ForGeorgia","label":"Priority processing","type":"checkbox","value":true},{"first":{"label":"First Name","type":"nameField","value":"Regina"},"key":"name","label":"Name","last":{"label":"Last Name","type":"nameField","value":"Caldwell"},"middleInitial":{"label":"M.I.","type":"nameField","value":"Gwen"},"type":"name"},{"key":"email","label":"Email","type":"email","value":"regina.gwen.caldwell@gmail.com"},{"key":"phone","label":"Phone Number","optIn":false,"phoneType":"MOBILE","type":"phone","value":"+18593517987"},{"key":"dateOfBirth","label":"Date of Birth","type":"birthDate","value":"1967-09-20"},{"key":"ssn","label":"SSN (last 4-digits)","type":"textField","value":"7960"},{"city":{"label":"City","type":"textField","value":"London"},"country":{"label":"Country","type":"textField","value":"US"},"key":"address","label":"Address","postalCode":{"label":"ZIP/Postal Code","type":"textField","value":"40741"},"state":{"label":"State","type":"textField","value":"KY"},"street1":{"label":"Street Address","type":"textField","value":"2046 Sinking Creek Road"},"type":"address"},{"key":"whereToSend","label":"Delivery Instructions","options":[{"amount":"0","discount":"0","key":"inst","label":"Institution","type":"multipleChoiceOption","value":true}],"type":"multipleChoice","value":"inst"},{"key":"institutionName","label":"Institution Name","type":"textField","value":"somerset community college"},{"key":"email2","label":"Email","type":"email","value":"somerset-studentrecords@kctcs.edu"},{"city":{"label":"City","type":"textField","value":"Somerset"},"country":{"label":"Country","type":"textField","value":"US"},"key":"institutionAddress","label":"Institution Address","postalCode":{"label":"ZIP/Postal Code","type":"textField","value":"42501"},"state":{"label":"State","type":"textField","value":"KY"},"street1":{"label":"Street Address","type":"textField","value":"808 Monticello Street"},"type":"address"},{"key":"terms","label":"Transcript Policies","signature":false,"type":"tos","value":true},{"key":"comments","label":"Questions or comments","type":"textField","value":""}],"amount":25}],"registrationTimestamp":"2026-10-07T22:37:11Z","total":25,"formName":"Transcript Request","currency":"USD","deductibleTotal":0},"meta":{"name":"GCS Products","appKey":"RFPROD"}}
+{"eventId":84784716,"eventType":"registration","accountId":24840,"formId":368668,"customerId":70717598,"data":{"id":"01M7K2C9EZZS50A17RD","lookupId":84784716,"customerId":70717598,"billing":{"address":{"city":"Goderich","country":"CA","postalCode":"N7A 3Y2","state":"ON","street1":"38 Algonquin Lane"},"card":{"cardNumber":"VISA-1403","expMonth":11,"expYear":2027},"check":{},"email":"twodoggies@icloud.com","phone":"+15193174739","name":{"first":"Jennifer","last":"Stoner"},"paymentMethod":"card"},"transactionId":104462977,"transactionReference":"0badd37e6a454757b1ece76ee8b52176","orderStatus":"completed","orderNumber":"GCSTRANSCRIPTGW90012","registrants":[{"id":"01M7K2C9FG825F4AX60","lookupId":96030836,"data":[{"key":"transcriptFor","label":"Transcript For:","options":[{"amount":"0","discount":"0","key":"au","label":"Ambassador College / University","type":"multipleChoiceOption","value":true}],"type":"multipleChoice","value":"au"},{"key":"registrationOptions","label":"Delivery Options","options":[{"amount":"15","discount":"0","key":"option3","label":"Paper Delivery","price":"15","type":"regOption","value":true}],"type":"regOptions","value":"option3"},{"key":"add100ForGeorgia","label":"Priority processing","type":"checkbox","value":false},{"first":{"label":"First Name","type":"nameField","value":"Jennifer"},"key":"name","label":"Name","last":{"label":"Last Name","type":"nameField","value":"Stoner"},"middleInitial":{"label":"M.I.","type":"nameField","value":"Amy"},"type":"name"},{"key":"email","label":"Email","type":"email","value":"twodoggies@icloud.com"},{"key":"phone","label":"Phone Number","optIn":false,"phoneType":"MOBILE","type":"phone","value":"+15193174739"},{"key":"dateOfBirth","label":"Date of Birth","type":"birthDate","value":"1963-03-22"},{"key":"ssn","label":"SSN (last 4-digits)","type":"textField","value":"1764"},{"city":{"label":"City","type":"textField","value":"Goderich"},"country":{"label":"Country","type":"textField","value":"CA"},"key":"address","label":"Address","postalCode":{"label":"ZIP/Postal Code","type":"textField","value":"N7A 3Y2"},"state":{"label":"Province","type":"textField","value":"ON"},"street1":{"label":"Street Address","type":"textField","value":"38 Algonquin Lane"},"type":"address"},{"key":"whereToSend","label":"Delivery Instructions","options":[{"amount":"0","discount":"0","key":"stu","label":"Student","type":"multipleChoiceOption","value":true}],"type":"multipleChoice","value":"stu"},{"key":"email2","label":"Email","type":"email","value":""},{"key":"terms","label":"Transcript Policies","signature":false,"type":"tos","value":true},{"key":"comments","label":"Questions or comments","type":"textField","value":"I need this for my Social security Application.  Please be sure and include my birthdate on the transcript.Thank you"}],"amount":15}],"registrationTimestamp":"2026-11-16T20:57:02Z","total":15,"formName":"Transcript Request","currency":"USD","deductibleTotal":0},"meta":{"name":"GCS Products","appKey":"RFPROD"}}
 
 
 
 decoded data:
 stdClass Object
 (
-    [eventId] => 82041661
+    [eventId] => 84784716
     [eventType] => registration
     [accountId] => 24840
     [formId] => 368668
-    [customerId] => 68083378
+    [customerId] => 70717598
     [data] => stdClass Object
         (
-            [id] => 01M4C86Y2GSJC2ZM1XJ
-            [lookupId] => 82041661
-            [customerId] => 68083378
+            [id] => 01M7K2C9EZZS50A17RD
+            [lookupId] => 84784716
+            [customerId] => 70717598
             [billing] => stdClass Object
                 (
                     [address] => stdClass Object
                         (
-                            [city] => London
-                            [country] => US
-                            [postalCode] => 40741
-                            [state] => KY
-                            [street1] => 2046 Sinking Creek Rd
+                            [city] => Goderich
+                            [country] => CA
+                            [postalCode] => N7A 3Y2
+                            [state] => ON
+                            [street1] => 38 Algonquin Lane
                         )
 
                     [card] => stdClass Object
                         (
-                            [cardNumber] => VISA-6131
-                            [expMonth] => 1
-                            [expYear] => 2029
+                            [cardNumber] => VISA-1403
+                            [expMonth] => 11
+                            [expYear] => 2027
                         )
 
                     [check] => stdClass Object
                         (
                         )
 
-                    [email] => gina.caldwell@cornerstoneky.com
-                    [phone] => +18593517987
+                    [email] => twodoggies@icloud.com
+                    [phone] => +15193174739
                     [name] => stdClass Object
                         (
-                            [first] => Gina
-                            [last] => Caldwell
+                            [first] => Jennifer
+                            [last] => Stoner
                         )
 
-                    [paymentMethod] => APPLE_PAY
+                    [paymentMethod] => card
                 )
 
-            [transactionId] => 101310577
-            [transactionReference] => e28fe2152d2041c09b1d820a99249bb5
+            [transactionId] => 104462977
+            [transactionReference] => 0badd37e6a454757b1ece76ee8b52176
             [orderStatus] => completed
-            [orderNumber] => GCSTRANSCRIPTGW9000W
+            [orderNumber] => GCSTRANSCRIPTGW90012
             [registrants] => Array
                 (
                     [0] => stdClass Object
                         (
-                            [id] => 01M4C86Y305SAR67NHZ
-                            [lookupId] => 93048349
+                            [id] => 01M7K2C9FG825F4AX60
+                            [lookupId] => 96030836
                             [data] => Array
                                 (
                                     [0] => stdClass Object
@@ -156,10 +156,10 @@ stdClass Object
                                                 (
                                                     [0] => stdClass Object
                                                         (
-                                                            [amount] => 25
+                                                            [amount] => 15
                                                             [discount] => 0
-                                                            [key] => option1
-                                                            [label] => Digital Delivery
+                                                            [key] => option3
+                                                            [label] => Paper Delivery
                                                             [price] => 15
                                                             [type] => regOption
                                                             [value] => 1
@@ -168,17 +168,15 @@ stdClass Object
                                                 )
 
                                             [type] => regOptions
-                                            [value] => option1
+                                            [value] => option3
                                         )
 
                                     [2] => stdClass Object
                                         (
-                                            [amount] => 0
-                                            [discount] => 0
                                             [key] => add100ForGeorgia
                                             [label] => Priority processing
                                             [type] => checkbox
-                                            [value] => 1
+                                            [value] => 
                                         )
 
                                     [3] => stdClass Object
@@ -187,7 +185,7 @@ stdClass Object
                                                 (
                                                     [label] => First Name
                                                     [type] => nameField
-                                                    [value] => Regina
+                                                    [value] => Jennifer
                                                 )
 
                                             [key] => name
@@ -196,14 +194,14 @@ stdClass Object
                                                 (
                                                     [label] => Last Name
                                                     [type] => nameField
-                                                    [value] => Caldwell
+                                                    [value] => Stoner
                                                 )
 
                                             [middleInitial] => stdClass Object
                                                 (
                                                     [label] => M.I.
                                                     [type] => nameField
-                                                    [value] => Gwen
+                                                    [value] => Amy
                                                 )
 
                                             [type] => name
@@ -214,7 +212,7 @@ stdClass Object
                                             [key] => email
                                             [label] => Email
                                             [type] => email
-                                            [value] => regina.gwen.caldwell@gmail.com
+                                            [value] => twodoggies@icloud.com
                                         )
 
                                     [5] => stdClass Object
@@ -224,7 +222,7 @@ stdClass Object
                                             [optIn] => 
                                             [phoneType] => MOBILE
                                             [type] => phone
-                                            [value] => +18593517987
+                                            [value] => +15193174739
                                         )
 
                                     [6] => stdClass Object
@@ -232,7 +230,7 @@ stdClass Object
                                             [key] => dateOfBirth
                                             [label] => Date of Birth
                                             [type] => birthDate
-                                            [value] => 1967-09-20
+                                            [value] => 1963-03-22
                                         )
 
                                     [7] => stdClass Object
@@ -240,7 +238,7 @@ stdClass Object
                                             [key] => ssn
                                             [label] => SSN (last 4-digits)
                                             [type] => textField
-                                            [value] => 7960
+                                            [value] => 1764
                                         )
 
                                     [8] => stdClass Object
@@ -249,14 +247,14 @@ stdClass Object
                                                 (
                                                     [label] => City
                                                     [type] => textField
-                                                    [value] => London
+                                                    [value] => Goderich
                                                 )
 
                                             [country] => stdClass Object
                                                 (
                                                     [label] => Country
                                                     [type] => textField
-                                                    [value] => US
+                                                    [value] => CA
                                                 )
 
                                             [key] => address
@@ -265,21 +263,21 @@ stdClass Object
                                                 (
                                                     [label] => ZIP/Postal Code
                                                     [type] => textField
-                                                    [value] => 40741
+                                                    [value] => N7A 3Y2
                                                 )
 
                                             [state] => stdClass Object
                                                 (
-                                                    [label] => State
+                                                    [label] => Province
                                                     [type] => textField
-                                                    [value] => KY
+                                                    [value] => ON
                                                 )
 
                                             [street1] => stdClass Object
                                                 (
                                                     [label] => Street Address
                                                     [type] => textField
-                                                    [value] => 2046 Sinking Creek Road
+                                                    [value] => 38 Algonquin Lane
                                                 )
 
                                             [type] => address
@@ -295,8 +293,8 @@ stdClass Object
                                                         (
                                                             [amount] => 0
                                                             [discount] => 0
-                                                            [key] => inst
-                                                            [label] => Institution
+                                                            [key] => stu
+                                                            [label] => Student
                                                             [type] => multipleChoiceOption
                                                             [value] => 1
                                                         )
@@ -304,68 +302,18 @@ stdClass Object
                                                 )
 
                                             [type] => multipleChoice
-                                            [value] => inst
+                                            [value] => stu
                                         )
 
                                     [10] => stdClass Object
                                         (
-                                            [key] => institutionName
-                                            [label] => Institution Name
-                                            [type] => textField
-                                            [value] => somerset community college
-                                        )
-
-                                    [11] => stdClass Object
-                                        (
                                             [key] => email2
                                             [label] => Email
                                             [type] => email
-                                            [value] => somerset-studentrecords@kctcs.edu
+                                            [value] => 
                                         )
 
-                                    [12] => stdClass Object
-                                        (
-                                            [city] => stdClass Object
-                                                (
-                                                    [label] => City
-                                                    [type] => textField
-                                                    [value] => Somerset
-                                                )
-
-                                            [country] => stdClass Object
-                                                (
-                                                    [label] => Country
-                                                    [type] => textField
-                                                    [value] => US
-                                                )
-
-                                            [key] => institutionAddress
-                                            [label] => Institution Address
-                                            [postalCode] => stdClass Object
-                                                (
-                                                    [label] => ZIP/Postal Code
-                                                    [type] => textField
-                                                    [value] => 42501
-                                                )
-
-                                            [state] => stdClass Object
-                                                (
-                                                    [label] => State
-                                                    [type] => textField
-                                                    [value] => KY
-                                                )
-
-                                            [street1] => stdClass Object
-                                                (
-                                                    [label] => Street Address
-                                                    [type] => textField
-                                                    [value] => 808 Monticello Street
-                                                )
-
-                                            [type] => address
-                                        )
-
-                                    [13] => stdClass Object
+                                    [11] => stdClass Object
                                         (
                                             [key] => terms
                                             [label] => Transcript Policies
@@ -374,23 +322,23 @@ stdClass Object
                                             [value] => 1
                                         )
 
-                                    [14] => stdClass Object
+                                    [12] => stdClass Object
                                         (
                                             [key] => comments
                                             [label] => Questions or comments
                                             [type] => textField
-                                            [value] => 
+                                            [value] => I need this for my Social security Application.  Please be sure and include my birthdate on the transcript.Thank you
                                         )
 
                                 )
 
-                            [amount] => 25
+                            [amount] => 15
                         )
 
                 )
 
-            [registrationTimestamp] => 2026-10-07T22:37:11Z
-            [total] => 25
+            [registrationTimestamp] => 2026-11-16T20:57:02Z
+            [total] => 15
             [formName] => Transcript Request
             [currency] => USD
             [deductibleTotal] => 0

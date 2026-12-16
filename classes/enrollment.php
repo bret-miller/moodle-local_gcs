@@ -104,9 +104,9 @@ class enrollment {
                 $stus = data::get_student_by_id($ctr->studentid);
                 $stu = array_pop($stus);
                 if ($stu) {
-                    $userid = $stu->userid;
-                    if ($userid && $unenroll) {
-                        if (self::unenroll_user($userid, $ctr->coursecode)) {
+                    $mdluserid = $stu->mdluserid;
+                    if ($mdluserid && $unenroll) {
+                        if (self::unenroll_user($mdluserid, $ctr->coursecode)) {
                             $crs = data::get_course_by_code($ctr->coursecode);
                             $msg = 'Unenrolled ' . $stu->preferredfirstname . " " . $stu->legallastname
                                 . " from " . $crs->coursecode . ' - ' . $crs->title
@@ -125,19 +125,19 @@ class enrollment {
                 $stus = data::get_student_by_id($ctr->studentid);
                 $stu = array_pop($stus);
                 if ($stu) {
-                    $userid = $stu->userid;
+                    $mdluserid = $stu->mdluserid;
                 } else {
                     // If no student record, we can't do anything.
                     continue;
                 }
-                if (!$userid) {
-                    // If no userid, we can't do anything.
+                if (!$mdluserid) {
+                    // If no mdluserid, we can't do anything.
                     continue;
                 }
                 $crs = data::get_course_by_code($ctr->coursecode);
                 if (!$ctr->completiondate && !$ctr->canceldate) {
                     // If a student has not completed or withdrawn, enroll the student in the course.
-                    if (self::enroll_user($userid, $ctr->coursecode)) {
+                    if (self::enroll_user($mdluserid, $ctr->coursecode)) {
                         $msg = 'Enrolled ' . $stu->preferredfirstname . " " . $stu->legallastname
                             . " in " . $crs->coursecode . ' - ' . $crs->title
                             . ' in ' . $this->termcodes[$ctr->termcode] . ' ' . $ctr->termyear;
@@ -146,7 +146,7 @@ class enrollment {
                 } else {
                     if (($ctr->gradecode == 'DRP') || ($ctr->canceldate)) {
                         // Otherwise, we unenroll a student who withdrew or cancelled to prevent further access.
-                        if (self::unenroll_user($userid, $ctr->coursecode)) {
+                        if (self::unenroll_user($mdluserid, $ctr->coursecode)) {
                             $msg = 'Unenrolled ' . $stu->preferredfirstname . " " . $stu->legallastname
                                 . " from " . $crs->coursecode . ' - ' . $crs->title
                                 . ' in ' . $this->termcodes[$ctr->termcode] . ' ' . $ctr->termyear;;
@@ -217,11 +217,11 @@ class enrollment {
     /**
      * Enroll a user in a course.
      *
-     * @param int    $userid     the id of the user to enroll
+     * @param int    $mdluserid     the id of the user to enroll
      * @param string $coursecode the course code (short name) to enroll the student in
      * @return bool true if user was enrolled, false if not.
      */
-    public static function enroll_user($userid, $coursecode) {
+    public static function enroll_user($mdluserid, $coursecode) {
         global $DB;
 		$rv = false;
 		try {
@@ -230,13 +230,13 @@ class enrollment {
 			$role = $DB->get_record('role', ['shortname' => 'student']);
 			if ($crs && $role) {
 				$context = \context_course::instance($crs->id);
-				$thisuser = \core_user::get_user($userid);
+				$thisuser = \core_user::get_user($mdluserid);
 				// Make sure the user isn't already enrolled.
 				if (!is_enrolled($context, $thisuser, null, true)) {
 					// Get the enrollment plugin for manual enrollments.
 					$epr = $DB->get_record('enrol', ['courseid' => $crs->id, 'enrol' => 'manual']);
 					$ep  = enrol_get_plugin($epr->enrol);
-					$ep->enrol_user($epr, $userid, $role->id, time(), 0, ENROL_USER_ACTIVE);
+					$ep->enrol_user($epr, $mdluserid, $role->id, time(), 0, ENROL_USER_ACTIVE);
 					$rv = true;
 				}
 			}
@@ -249,11 +249,11 @@ class enrollment {
     /**
      * Unenroll a user from a course.
      *
-     * @param int    $userid     the id of the user to enroll
+     * @param int    $mdluserid     the id of the user to enroll
      * @param string $coursecode the course code (short name) to enroll the student in
      * @return bool true if student was unenrolled, false if not.
      */
-    public static function unenroll_user($userid, $coursecode) {
+    public static function unenroll_user($mdluserid, $coursecode) {
         global $DB;
         // Get the course and role records from the database so we have the ids.
         $crs  = $DB->get_record('course', ['shortname' => $coursecode]);
@@ -261,13 +261,13 @@ class enrollment {
         $rv = false;
         if ($crs && $role) {
             $context = \context_course::instance($crs->id);
-            $thisuser = \core_user::get_user($userid);
+            $thisuser = \core_user::get_user($mdluserid);
             // Make sure the user isn't already enrolled.
             if (is_enrolled($context, $thisuser, null, true)) {
                 // Get the enrollment plugin for manual enrollments.
                 $epr = $DB->get_record('enrol', ['courseid' => $crs->id, 'enrol' => 'manual']);
                 $ep  = enrol_get_plugin($epr->enrol);
-                $ep->unenrol_user($epr, $userid);
+                $ep->unenrol_user($epr, $mdluserid);
                 $rv = true;
             }
         }
