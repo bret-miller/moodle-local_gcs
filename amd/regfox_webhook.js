@@ -253,6 +253,12 @@ async function local_gcs_add_student_dialog() {
 }
 
 async function local_gcs_add_student_process() {
+    // First, check to see if this email address is already associated with a user.
+    var email = document.getElementById('email').value;
+    local_gcs_ajax.call('core_user_get_users_by_field', {'field':'email', 'values':[document.getElementById('email').value]}, local_gcs_add_student_process2);
+}
+
+async function local_gcs_add_student_process2(data) {
 	// Close the dialog.
 	document.getElementById('newstudent').close();
 
@@ -270,30 +276,39 @@ async function local_gcs_add_student_process() {
 	var birthdate = Math.floor(new Date(document.getElementById('birthdate').value).getTime() / 1000);
 	var username = document.getElementById('username').value;
 	var password = document.getElementById('password').value;
+
+    // See if the users exists first.
+    var u = null;
+    var userid = null
+    if (data.length) {
+        // User already exists.
+        u = data[0];
+        userid = u.id;
+    } else {
+        // Add user.
+        u = [ {
+            username: username,
+            auth: 'manual',
+            password: password,
+            firstname: preferredfirstname,
+            lastname: lastname,
+            email: email,
+            maildisplay: 0, // Hidden.
+            city: city,
+            country: country,
+            idnumber: '',
+            address: address,
+            mailformat: 1, // Html.
+        } ];
+        local_gcs_ajax.queue('local_gcs_users_create', {users: u});
+        var r = await local_gcs_ajax.process();
+        var users = r[0]['data'];
+        for (x=0; x<users.length; x++) {
+            userid = users[x].id;
+            document.getElementsByClassName('response')[0].innerHTML += '<pre>Added '+users[x].username+", id="+ users[x].id +"</pre>\n";
+        }
+    }
 	
-	// Add user.
-	var u = [ {
-		username: username,
-		auth: 'manual',
-		password: password,
-		firstname: preferredfirstname,
-		lastname: lastname,
-		email: email,
-		maildisplay: 0, // Hidden.
-		city: city,
-		country: country,
-		idnumber: '',
-		address: address,
-		mailformat: 1, // Html.
-	} ];
-    local_gcs_ajax.queue('local_gcs_users_create', {users: u});
-    var r = await local_gcs_ajax.process();
-    var users = r[0]['data'];
-	var userid = null;
-	for (x=0; x<users.length; x++) {
-		userid = users[x].id;
-	    document.getElementsByClassName('response')[0].innerHTML += '<pre>Added '+users[x].username+", id="+ users[x].id +"</pre>\n";
-	}
 	
 	// Add student record.
 	var stu = {
@@ -307,7 +322,7 @@ async function local_gcs_add_student_process() {
 		statuscode: 'ACT',
 		exitdate: null,
 		idnumber: '',
-		userid: userid,
+		mdluserid: userid,
 		address: address,
 		address2: address2,
 		city: city,
